@@ -1,0 +1,137 @@
+# Клиент «Цветок в букет» — инсталляция и деплой
+
+Первая клиентская инсталляция floree CRM: **независимая копия бэка** (полный
+клон Posiflora-CRM: каталог, заказы, клиенты, POS, аналитика, админка) +
+**витрина** под брендом клиента. Вендорская Посифлора не используется вообще —
+`CATALOG_SOURCE=local` переключает витринные эндпоинты на собственную БД.
+
+- Старый сайт клиента: https://taplink.cc/cvetokvbuket (спарсен полностью,
+  53 товара / 3 категории / 79 фото → `backend/seeds/cvetokvbuket/catalog.json`
+  и `public/products/`)
+- Терминал: **AQSI** (интеграция уже в бэке: `services/aqsi.py`, env `AQSI_*`)
+- Эквайринг: **Т-Банк** (`services/tbank.py`, вебхук `/api/payments/webhook`)
+- Контакты клиента: +7 981 008-93-94, WhatsApp/Telegram `@cvetokvbuket`,
+  студии: Богатырский пр-т 25к1 и Гаккелевская 22к1 (СПб)
+
+## Архитектура на VPS клиента
+
+```
+Caddy (443, домен клиента)
+ ├── /api/*      → FastAPI :8000  (uvicorn app.main:app — ВАЖНО: не main:app)
+ └── /*          → Next.js :3000  (витрина + /admin SPA + /products статика)
+PostgreSQL 15+  (или SQLite на самом старте)
+```
+
+## Установка с нуля (Ubuntu 22.04+)
+
+```bash
+# 1. Система
+apt update && apt install -y python3.12 python3.12-venv nodejs npm postgresql caddy
+npm i -g pm2
+
+# 2. Код
+git clone <repo> /var/www/cvetok && cd /var/www/cvetok
+git checkout claude/crm-first-client-version-5f30a9
+
+# 3. БД
+sudo -u postgres createuser cvetok -P && sudo -u postgres createdb cvetok -O cvetok
+
+# 4. Backend
+cd backend && python3.12 -m venv venv && venv/bin/pip install -r requirements.txt
+cp .env.example .env   # заполнить: см. таблицу ниже
+venv/bin/python -m alembic upgrade head
+# Каталог клиента (идемпотентно, можно перезапускать):
+venv/bin/python -m app.scripts.seed_client_catalog seeds/cvetokvbuket/catalog.json \
+  --assets-base-url https://ДОМЕН/products
+# Доступ в админку:
+venv/bin/python -m app.scripts.create_worker admin '<пароль>' --name "Имя владельца"
+pm2 start "venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000" --name cvetok-api
+
+# 5. Frontend
+cd .. && npm ci
+cat > .env.local <<EOF
+NEXT_PUBLIC_API_URL=https://ДОМЕН
+API_INTERNAL_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_SITE_URL=https://ДОМЕН
+EOF
+npm run build
+pm2 start "npx next start -p 3000" --name cvetok-front
+pm2 save && pm2 startup
+```
+
+Caddyfile (`/etc/caddy/Caddyfile`):
+
+```
+ДОМЕН {
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+}
+```
+
+`/api` НЕ срезается: бэкенд сам живёт под префиксом `/api`
+(`/api/recipes`, `/api/orders`, `/api/v1/...`). Фронт зовёт
+`${NEXT_PUBLIC_API_URL}/api/...`, поэтому `NEXT_PUBLIC_API_URL` — **голый
+origin без /api**.
+
+## Backend .env
+
+| Ключ | Значение для клиента |
+|---|---|
+| `DATABASE_URL` | `postgresql+asyncpg://cvetok:...@localhost:5432/cvetok` |
+| `CATALOG_SOURCE` | `local` — витрина и заказы из своей БД, Посифлора не нужна |
+| `SHOP_TITLE` | `Цветок в букет` (назначение платежа ТБанк) |
+| `TBANK_TERMINAL_KEY` / `TBANK_SECRET_KEY` | из ЛК Т-Банк Кассы **клиента** |
+| `FRONTEND_URL` | `https://ДОМЕН` (CORS + success/fail редиректы) |
+| `JWT_SECRET` | длинная случайная строка (`openssl rand -hex 32`) |
+| `REDIS_URL` | опционально; без него refresh-токены в памяти процесса |
+| `AQSI_API_KEY` / `AQSI_DEVICE_ID` | ключ и id кассы из ЛК aQsi клиента (пусто = фискализация выключена) |
+| `POSIFLORA_*` | **не нужны** при `CATALOG_SOURCE=local` |
+
+## Т-Банк
+
+1. В ЛК Интернет-эквайринга клиента создать терминал, взять TerminalKey/Password.
+2. URL нотификаций: `https://ДОМЕН/api/payments/webhook`.
+3. Флоу уже безопасный: цены пересчитываются на сервере из каталога
+   (клиент не может оплатить 1 ₽), CRM-заказ создаётся **только после
+   CONFIRMED** и сверки суммы в копейках; повторные вебхуки идемпотентны.
+4. Чек 54-ФЗ формируется в Init (`Receipt`, УСН доход-расход, «Букет цветов») —
+   если у терминала клиента подключена облачная фискализация, онлайн-платежи
+   фискализирует сам Т-Банк. Уточнить режим при подключении.
+
+## AQSI
+
+Смарт-терминал aQsi 5Ф — это офлайн-касса магазина. В CRM уже есть:
+- `services/aqsi.py` + `fiscal_models.py` — чеки POS-продаж через API aQsi
+  (`https://api.aqsi.ru/pub`), тег 1055 = УСН доход, НДС не облагается;
+- экран POS в админке пробивает чек при закрытии продажи, когда заданы
+  `AQSI_API_KEY`/`AQSI_DEVICE_ID`.
+Достаточно получить у клиента API-ключ из ЛК aQsi и id устройства
+(`GET /pub/v4/Devices`).
+
+## Что уже проверено локально (SQLite, порт 8011)
+
+- `alembic upgrade head` → 22 миграции, сид: 3 категории, 53 товара,
+  77 SWV/цен, 77 фото; повторный запуск ничего не дублирует.
+- `/api/recipes`, `/api/recipe-categories`, `/api/recipes/{id}` — отдают
+  каталог из своей БД (JSON:API-формы прежние, витрина не менялась).
+- Заказ с подделанной ценой 1 ₽ → сервер пересчитал в 2400 ₽.
+- Вебхук CONFIRMED → `payment_status=paid`, создан CRM-заказ №1: букет с
+  привязкой к рецепту, строка состава, клиент по телефону, история статусов.
+- Товар «по запросу» (0 ₽) не даёт оформить онлайн (422), на витрине — CTA
+  в WhatsApp/Telegram.
+
+## Перед запуском (руками)
+
+- [ ] Домен клиента + DNS на VPS, дождаться сертификата Caddy.
+- [ ] Реквизиты ИП клиента в `/offer` и `/privacy` — сейчас там плейсхолдеры
+      `[реквизиты ИП — заполнить]`.
+- [ ] Боевые ключи Т-Банк (после модерации магазина) и тестовый платёж 10 ₽.
+- [ ] Ключи aQsi, тестовый чек с POS-экрана.
+- [ ] Пересидить каталог с боевым `--assets-base-url https://ДОМЕН/products`.
+- [ ] Логин/пароль админки владельцу; краткий инструктаж по /admin.
+- [ ] Яндекс-метрика/вебмастер, если клиент захочет (на таплинке была
+      метрика 99822358 — счётчик принадлежит клиенту).
