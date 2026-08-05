@@ -147,6 +147,14 @@ class ShopSettings(Base):
     whatsapp: Mapped[str | None] = mapped_column(String, nullable=True)
     is_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
     announcement: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Платёжные реквизиты (админ «Онлайн-витрина» → «Оплата и касса»).
+    # NULL = используется значение из .env (env остаётся фолбэком, чтобы
+    # инсталляция работала и до первого захода владельца в админку).
+    # Секреты наружу не отдаются — сериализатор возвращает только флаг "set".
+    tbank_terminal_key: Mapped[str | None] = mapped_column(String, nullable=True)
+    tbank_secret_key: Mapped[str | None] = mapped_column(String, nullable=True)
+    aqsi_api_key: Mapped[str | None] = mapped_column(String, nullable=True)
+    aqsi_device_id: Mapped[str | None] = mapped_column(String, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), onupdate=func.now()
     )

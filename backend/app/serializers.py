@@ -651,6 +651,12 @@ def shop_settings_resource(obj) -> dict:
         "whatsapp": obj.whatsapp,
         "isEnabled": obj.is_enabled,
         "announcement": obj.announcement,
+        # Платёжные реквизиты: секреты наружу не отдаются — только флаг
+        # «задан в БД» (false = используется значение из .env, если есть).
+        "tbankTerminalKey": obj.tbank_terminal_key,
+        "tbankSecretKeySet": bool(obj.tbank_secret_key),
+        "aqsiApiKeySet": bool(obj.aqsi_api_key),
+        "aqsiDeviceId": obj.aqsi_device_id,
         "updatedAt": _iso(obj.updated_at),
     }
     return resource("shop-settings", obj.id, a)

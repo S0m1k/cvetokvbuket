@@ -84,12 +84,20 @@ origin без /api**.
 | `DATABASE_URL` | `postgresql+asyncpg://cvetok:...@localhost:5432/cvetok` |
 | `CATALOG_SOURCE` | `local` — витрина и заказы из своей БД, Посифлора не нужна |
 | `SHOP_TITLE` | `Цветок в букет` (назначение платежа ТБанк) |
-| `TBANK_TERMINAL_KEY` / `TBANK_SECRET_KEY` | из ЛК Т-Банк Кассы **клиента** |
+| `TBANK_TERMINAL_KEY` / `TBANK_SECRET_KEY` | можно оставить пустыми — владелец задаёт их из админки (`/admin/shop-settings`, секция «Оплата и касса»); env — фолбэк |
 | `FRONTEND_URL` | `https://ДОМЕН` (CORS + success/fail редиректы) |
 | `JWT_SECRET` | длинная случайная строка (`openssl rand -hex 32`) |
 | `REDIS_URL` | опционально; без него refresh-токены в памяти процесса |
-| `AQSI_API_KEY` / `AQSI_DEVICE_ID` | ключ и id кассы из ЛК aQsi клиента (пусто = фискализация выключена) |
+| `AQSI_API_KEY` / `AQSI_DEVICE_ID` | тоже настраиваются из админки («Оплата и касса»); пусто и там, и в env = фискализация выключена |
 | `POSIFLORA_*` | **не нужны** при `CATALOG_SOURCE=local` |
+
+## Реквизиты из админки
+
+`/admin/shop-settings` → «Оплата и касса»: TerminalKey/пароль Т-Банка и
+API-ключ/ID кассы aQsi задаёт сам владелец. Значения хранятся в singleton
+`shop_settings` (миграция 0023), применяются сразу (читаются на каждый
+платёжный запрос), секреты API наружу не отдаёт (только флаг «сохранён»).
+Пусто в БД = фолбэк на `.env` (`services/credentials.py`).
 
 ## Т-Банк
 

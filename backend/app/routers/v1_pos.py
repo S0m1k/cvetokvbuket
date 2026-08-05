@@ -31,6 +31,7 @@ from app.jsonapi import document
 from app.models import Order, OrderItem, OrderStatusHistory, Payment
 from app.serializers import order_resource, shift_resource
 from app.services import aqsi
+from app.services.credentials import get_payment_credentials
 from app.services.deal_sources import SOURCE_TERMINAL, get_or_create_deal_source
 from app.services.stock import apply_movement
 from app.staff_models import CashOperation, Shift, Worker
@@ -610,7 +611,8 @@ async def _fiscalize_sale(
 ) -> FiscalReceipt:
     """Пробить чек продажи через aQsi; ошибки уходят в статус failed."""
     fiscal = FiscalReceipt(order_id=order.id, payment_id=payment.id)
-    if not aqsi.is_enabled():
+    creds = await get_payment_credentials(db)
+    if not aqsi.is_enabled(creds):
         fiscal.status = "skipped"
     else:
         await db.refresh(order, ["items"])
@@ -620,8 +622,9 @@ async def _fiscalize_sale(
                 method=payment.method or "cash",
                 total=_dec(payment.amount),
                 cashier_name=worker.name,
+                creds=creds,
             )
-            fiscal.operation_id = await aqsi.process_receipt(body)
+            fiscal.operation_id = await aqsi.process_receipt(body, creds)
             fiscal.status = "pending"
         except Exception as exc:  # сеть/касса/валидация — продажу не валим
             fiscal.status = "failed"
@@ -646,7 +649,8 @@ async def retry_fiscal_receipt(
         raise HTTPException(status_code=404, detail="Чек не найден")
     if fiscal.status == "registered":
         raise HTTPException(status_code=409, detail="Чек уже пробит")
-    if not aqsi.is_enabled():
+    creds = await get_payment_credentials(db)
+    if not aqsi.is_enabled(creds):
         raise HTTPException(status_code=409, detail="Фискализация не настроена (AQSI_*)")
 
     order = (
@@ -664,8 +668,9 @@ async def retry_fiscal_receipt(
             method=(payment.method if payment else None) or "cash",
             total=_dec(payment.amount if payment else order.total_amount),
             cashier_name=worker.name,
+            creds=creds,
         )
-        fiscal.operation_id = await aqsi.process_receipt(body)
+        fiscal.operation_id = await aqsi.process_receipt(body, creds)
         fiscal.status = "pending"
         fiscal.error = None
     except Exception as exc:
@@ -884,7 +889,8 @@ async def pos_order_payment(
         str(order.order_number) if order.order_number is not None else order.id[:8]
     )
     fiscal = FiscalReceipt(order_id=order.id, payment_id=payment.id)
-    if not aqsi.is_enabled():
+    creds = await get_payment_credentials(db)
+    if not aqsi.is_enabled(creds):
         fiscal.status = "skipped"
     else:
         try:
@@ -899,8 +905,9 @@ async def pos_order_payment(
                 cashier_name=worker.name,
                 calculation_type_id=aqsi.CALCULATION_TYPE_ADVANCE,
                 calculation_subject_id=aqsi.CALCULATION_SUBJECT_PAYMENT,
+                creds=creds,
             )
-            fiscal.operation_id = await aqsi.process_receipt(fiscal_body)
+            fiscal.operation_id = await aqsi.process_receipt(fiscal_body, creds)
             fiscal.status = "pending"
         except Exception as exc:
             fiscal.status = "failed"

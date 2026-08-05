@@ -33,13 +33,26 @@ PAYMENT_TYPE_BY_METHOD = {"cash": 0, "card": 1}
 REQUEST_TIMEOUT_SECONDS = 15
 
 
-def is_enabled() -> bool:
-    """Фискализация активна, только когда задан ключ и id кассы."""
+def is_enabled(creds=None) -> bool:
+    """Фискализация активна, только когда задан ключ и id кассы.
+
+    `creds` — PaymentCredentials из services/credentials.py (реквизиты из
+    админки, фолбэк .env); None = только .env (старое поведение)."""
+    if creds is not None:
+        return creds.aqsi_enabled
     return bool(settings.aqsi_api_key and settings.aqsi_device_id)
 
 
-def _headers() -> dict:
-    return {"x-client-key": f"Application {settings.aqsi_api_key}"}
+def _api_key(creds=None) -> str | None:
+    return (creds.aqsi_api_key if creds is not None else None) or settings.aqsi_api_key
+
+
+def _device_id(creds=None) -> int | None:
+    return (creds.aqsi_device_id if creds is not None else None) or settings.aqsi_device_id
+
+
+def _headers(creds=None) -> dict:
+    return {"x-client-key": f"Application {_api_key(creds)}"}
 
 
 def _kopecks(amount: Decimal | float | int) -> int:
@@ -60,6 +73,7 @@ def build_receipt_body(
     cashier_name: str | None = None,
     calculation_type_id: int = CALCULATION_TYPE_FULL,
     calculation_subject_id: int = CALCULATION_SUBJECT_GOODS,
+    creds=None,
 ) -> dict:
     """Тело ReceiptReqV3. `items`: [{title, unit_price, quantity}].
 
@@ -87,7 +101,7 @@ def build_receipt_body(
         info["cashierInfo"] = {"name": cashier_name}
 
     return {
-        "deviceId": settings.aqsi_device_id,
+        "deviceId": _device_id(creds),
         "typeId": DOC_TYPE_INCOME,
         "info": info,
         "positions": positions,
@@ -99,14 +113,14 @@ def build_receipt_body(
     }
 
 
-async def process_receipt(body: dict) -> str:
+async def process_receipt(body: dict, creds=None) -> str:
     """Создать операцию чека, вернуть operationId. Исключения — наверх:
     вызывающий код переводит чек в failed, продажа не блокируется."""
     async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS) as client:
         resp = await client.post(
             f"{settings.aqsi_api_url}/v4/Receipts/process",
             json=body,
-            headers=_headers(),
+            headers=_headers(creds),
         )
     if resp.status_code != 200:
         raise RuntimeError(f"aQsi {resp.status_code}: {resp.text[:300]}")
@@ -116,12 +130,12 @@ async def process_receipt(body: dict) -> str:
     return str(operation_id)
 
 
-async def get_operation(operation_id: str) -> dict:
+async def get_operation(operation_id: str, creds=None) -> dict:
     """Статус асинхронной операции устройства (GET /v4/Operations/{id})."""
     async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS) as client:
         resp = await client.get(
             f"{settings.aqsi_api_url}/v4/Operations/{operation_id}",
-            headers=_headers(),
+            headers=_headers(creds),
         )
     if resp.status_code != 200:
         raise RuntimeError(f"aQsi {resp.status_code}: {resp.text[:300]}")

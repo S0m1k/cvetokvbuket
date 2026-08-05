@@ -22,6 +22,16 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
   const [isEnabled, setIsEnabled] = useState(initial?.isEnabled ?? true);
   const [announcement, setAnnouncement] = useState(initial?.announcement || '');
 
+  // «Оплата и касса». Секреты сервер не возвращает — поля пустые; пустое
+  // значение при сохранении означает «не менять», явная очистка — кнопкой.
+  const [tbankTerminalKey, setTbankTerminalKey] = useState(initial?.tbankTerminalKey || '');
+  const [tbankSecretKey, setTbankSecretKey] = useState('');
+  const [clearTbankSecret, setClearTbankSecret] = useState(false);
+  const [aqsiApiKey, setAqsiApiKey] = useState('');
+  const [clearAqsiKey, setClearAqsiKey] = useState(false);
+  const [aqsiDeviceId, setAqsiDeviceId] = useState(initial?.aqsiDeviceId || '');
+  const [deviceIdError, setDeviceIdError] = useState<string | null>(null);
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -38,6 +48,13 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
     setWhatsapp(initial?.whatsapp || '');
     setIsEnabled(initial?.isEnabled ?? true);
     setAnnouncement(initial?.announcement || '');
+    setTbankTerminalKey(initial?.tbankTerminalKey || '');
+    setTbankSecretKey('');
+    setClearTbankSecret(false);
+    setAqsiApiKey('');
+    setClearAqsiKey(false);
+    setAqsiDeviceId(initial?.aqsiDeviceId || '');
+    setDeviceIdError(null);
     setError(null);
     setEmailError(null);
     setPhoneError(null);
@@ -61,6 +78,23 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
       setPhoneError('Телефон — от 4 до 15 цифр');
       return;
     }
+    setDeviceIdError(null);
+    const trimmedDeviceId = aqsiDeviceId.trim();
+    if (trimmedDeviceId && !/^\d+$/.test(trimmedDeviceId)) {
+      setDeviceIdError('ID кассы — только цифры');
+      return;
+    }
+
+    // Секреты: не отправляем ключ вовсе = «не менять»; пустая строка =
+    // «очистить» (вернуться к .env) — только по явному чекбоксу.
+    const paymentAttrs: Record<string, string> = {
+      tbankTerminalKey: tbankTerminalKey.trim(),
+      aqsiDeviceId: trimmedDeviceId,
+    };
+    if (clearTbankSecret) paymentAttrs.tbankSecretKey = '';
+    else if (tbankSecretKey.trim()) paymentAttrs.tbankSecretKey = tbankSecretKey.trim();
+    if (clearAqsiKey) paymentAttrs.aqsiApiKey = '';
+    else if (aqsiApiKey.trim()) paymentAttrs.aqsiApiKey = aqsiApiKey.trim();
 
     setBusy(true);
     try {
@@ -80,6 +114,7 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
               whatsapp: whatsapp.trim(),
               isEnabled,
               announcement: announcement.trim(),
+              ...paymentAttrs,
             },
           },
         }),
@@ -98,6 +133,10 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
         throw new Error(detail || 'Не удалось сохранить');
       }
       setSaved(true);
+      setTbankSecretKey('');
+      setClearTbankSecret(false);
+      setAqsiApiKey('');
+      setClearAqsiKey(false);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Что-то пошло не так');
@@ -176,6 +215,95 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
           placeholder="Например: скидка 10% на розы до конца недели"
           onChange={(e) => setAnnouncement(e.target.value)}
         />
+      </div>
+
+      <p className="admin-panel__title" style={{ marginTop: 24 }}>Оплата и касса</p>
+      <p className="admin-form-note">
+        Реквизиты эквайринга Т-Банк и смарт-терминала aQsi. Применяются сразу,
+        без перезапуска. Пустое поле секрета при сохранении означает «не менять»;
+        пока реквизиты не заданы здесь — используются значения из настроек сервера (.env).
+      </p>
+
+      <div className="admin-field">
+        <label htmlFor="tbank-terminal-key">Т-Банк — TerminalKey</label>
+        <input
+          id="tbank-terminal-key"
+          value={tbankTerminalKey}
+          placeholder="Например: 1700000000000DEMO"
+          autoComplete="off"
+          onChange={(e) => setTbankTerminalKey(e.target.value)}
+        />
+        <span className="admin-form-note" style={{ padding: 0 }}>
+          Из личного кабинета Т-Банк Кассы → Магазины → Терминалы.
+        </span>
+      </div>
+
+      <div className="admin-field">
+        <label htmlFor="tbank-secret-key">
+          Т-Банк — пароль терминала {initial?.tbankSecretKeySet ? '(сохранён)' : '(не задан)'}
+        </label>
+        <input
+          id="tbank-secret-key"
+          type="password"
+          value={tbankSecretKey}
+          placeholder={initial?.tbankSecretKeySet ? 'Введите новый, чтобы заменить' : 'Пароль терминала'}
+          autoComplete="new-password"
+          disabled={clearTbankSecret}
+          onChange={(e) => setTbankSecretKey(e.target.value)}
+        />
+        {initial?.tbankSecretKeySet && (
+          <label className="admin-switch" style={{ marginTop: 6 }}>
+            <input
+              type="checkbox"
+              checked={clearTbankSecret}
+              onChange={(e) => setClearTbankSecret(e.target.checked)}
+            />
+            <span className="admin-switch__track" />
+            <span className="admin-switch__label">Удалить сохранённый пароль (вернуться к .env)</span>
+          </label>
+        )}
+      </div>
+
+      <div className="admin-field">
+        <label htmlFor="aqsi-api-key">
+          aQsi — API-ключ {initial?.aqsiApiKeySet ? '(сохранён)' : '(не задан)'}
+        </label>
+        <input
+          id="aqsi-api-key"
+          type="password"
+          value={aqsiApiKey}
+          placeholder={initial?.aqsiApiKeySet ? 'Введите новый, чтобы заменить' : 'Ключ из ЛК aQsi'}
+          autoComplete="new-password"
+          disabled={clearAqsiKey}
+          onChange={(e) => setAqsiApiKey(e.target.value)}
+        />
+        {initial?.aqsiApiKeySet && (
+          <label className="admin-switch" style={{ marginTop: 6 }}>
+            <input
+              type="checkbox"
+              checked={clearAqsiKey}
+              onChange={(e) => setClearAqsiKey(e.target.checked)}
+            />
+            <span className="admin-switch__track" />
+            <span className="admin-switch__label">Удалить сохранённый ключ (вернуться к .env)</span>
+          </label>
+        )}
+        <span className="admin-form-note" style={{ padding: 0 }}>
+          Личный кабинет aQsi → Интеграции → API. Без ключа и ID кассы чеки не пробиваются.
+        </span>
+      </div>
+
+      <div className="admin-field">
+        <label htmlFor="aqsi-device-id">aQsi — ID кассы</label>
+        <input
+          id="aqsi-device-id"
+          value={aqsiDeviceId}
+          placeholder="Число из GET /pub/v4/Devices"
+          inputMode="numeric"
+          autoComplete="off"
+          onChange={(e) => setAqsiDeviceId(e.target.value)}
+        />
+        {deviceIdError && <span className="admin-field-error">{deviceIdError}</span>}
       </div>
 
       {error && <div className="admin-form-error admin-dict-error">{error}</div>}

@@ -102,6 +102,23 @@ async def update_shop_settings(request: Request, db: AsyncSession = Depends(get_
     if "announcement" in attrs:
         row.announcement = (attrs.get("announcement") or "").strip() or None
 
+    # Платёжные реквизиты («Оплата и касса»). Семантика ключей-секретов:
+    # ключ отсутствует в attrs = не менять; пустая строка = очистить
+    # (вернуться к значению из .env); непустая = сохранить новое.
+    if "tbankTerminalKey" in attrs:
+        row.tbank_terminal_key = (attrs.get("tbankTerminalKey") or "").strip() or None
+    if "tbankSecretKey" in attrs:
+        row.tbank_secret_key = (attrs.get("tbankSecretKey") or "").strip() or None
+    if "aqsiApiKey" in attrs:
+        row.aqsi_api_key = (attrs.get("aqsiApiKey") or "").strip() or None
+    if "aqsiDeviceId" in attrs:
+        device = str(attrs.get("aqsiDeviceId") or "").strip()
+        if device and not device.isdigit():
+            raise HTTPException(
+                status_code=400, detail="aqsiDeviceId must be a number"
+            )
+        row.aqsi_device_id = device or None
+
     await db.commit()
     await db.refresh(row)
     return document(shop_settings_resource(row))

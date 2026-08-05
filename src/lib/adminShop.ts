@@ -16,6 +16,11 @@ export interface ShopSettingsAttributes {
   whatsapp: string | null;
   isEnabled: boolean;
   announcement: string | null;
+  // «Оплата и касса»: секреты бэкенд наружу не отдаёт — только флаг «задан».
+  tbankTerminalKey: string | null;
+  tbankSecretKeySet: boolean;
+  aqsiApiKeySet: boolean;
+  aqsiDeviceId: string | null;
   updatedAt: string | null;
 }
 

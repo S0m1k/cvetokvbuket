@@ -75,7 +75,7 @@ async def test_sale_without_aqsi_config_is_skipped(client, worker_token, seed):
 async def test_sale_sends_receipt_to_aqsi(client, worker_token, seed, aqsi_enabled, monkeypatch):
     captured: dict = {}
 
-    async def fake_process(body):
+    async def fake_process(body, creds=None):
         captured.update(body)
         return "op-123"
 
@@ -110,7 +110,7 @@ async def test_sale_sends_receipt_to_aqsi(client, worker_token, seed, aqsi_enabl
 async def test_cash_sale_uses_cash_payment_type(client, worker_token, seed, aqsi_enabled, monkeypatch):
     captured: dict = {}
 
-    async def fake_process(body):
+    async def fake_process(body, creds=None):
         captured.update(body)
         return "op-cash"
 
@@ -128,7 +128,7 @@ async def test_broken_cash_register_does_not_block_sale_and_retry_recovers(
 ):
     from app.services import aqsi
 
-    async def broken(body):
+    async def broken(body, creds=None):
         raise RuntimeError("aQsi 503: касса недоступна")
 
     monkeypatch.setattr(aqsi, "process_receipt", broken)
@@ -140,7 +140,7 @@ async def test_broken_cash_register_does_not_block_sale_and_retry_recovers(
     assert "503" in fiscal["error"]
 
     # Касса ожила — повтор добивает чек.
-    async def fixed(body):
+    async def fixed(body, creds=None):
         assert body["positions"], "retry должен пересобрать позиции заказа"
         return "op-retry"
 
