@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { SITE } from '@/lib/site';
+import { SOCIALS } from '@/lib/socials';
 
 export default function Footer() {
   return (
@@ -6,14 +8,31 @@ export default function Footer() {
       <div className="fl-footer__hairline" />
       <div className="fl-footer__grid">
         <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/floree-logo.svg" alt="Floree" className="fl-footer__logo-img" />
+          <span className="serif" style={{ fontSize: 26, color: 'var(--ink)' }}>
+            Цветок в букет
+          </span>
           <p className="fl-footer__tag">
-            Букеты, собранные руками — для тех, кто ценит цветы как способ говорить.
+            Авторские букеты, гелиевые шары и декор. Мы не копируем свои работы —
+            каждый букет собираем как единственный.
           </p>
+          <div style={{ display: 'flex', gap: 14, marginTop: 18 }}>
+            {SOCIALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                data-hover
+                style={{ color: 'var(--ink-3)' }}
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
         </div>
         <div>
-          <div className="eyebrow">Студия</div>
+          <div className="eyebrow">Магазин</div>
           <ul className="fl-footer__list">
             <li><Link href="/catalog">Каталог</Link></li>
             <li><Link href="/shipping">Доставка и оплата</Link></li>
@@ -31,16 +50,17 @@ export default function Footer() {
         <div>
           <div className="eyebrow">Связаться с нами</div>
           <ul className="fl-footer__list">
-            <li>Полтавский проезд, 2</li>
-            <li>(м. Пл. Восстания)</li>
-            <li>Ежедневно 09:00 — 21:00</li>
-            <li><a href="tel:+79930750577">+7 (993) 075-05-77</a></li>
+            {SITE.addresses.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+            <li>{SITE.hours}</li>
+            <li><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></li>
           </ul>
         </div>
       </div>
       <div className="fl-footer__bottom">
-        <span>&copy; Floree, {new Date().getFullYear()}</span>
-        <span className="mono">floree.ru</span>
+        <span>&copy; {SITE.name}, {new Date().getFullYear()}</span>
+        <span className="mono">{SITE.url.replace(/^https?:\/\//, '')}</span>
       </div>
     </footer>
   );

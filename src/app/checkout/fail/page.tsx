@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { SITE } from '@/lib/site';
 
-export const metadata = { title: 'Оплата не прошла — Floree' };
+export const metadata = { title: 'Оплата не прошла' };
 
 export default function FailPage() {
   return (
@@ -9,7 +10,11 @@ export default function FailPage() {
         <div className="text-7xl mb-6">😔</div>
         <h1 className="font-serif text-3xl font-bold text-gray-800 mb-3">Оплата не прошла</h1>
         <p className="text-gray-500 leading-relaxed mb-8">
-          Не переживайте — ваш заказ сохранён. Попробуйте оплатить ещё раз или свяжитесь с нами.
+          Не переживайте — ваш заказ сохранён. Попробуйте оплатить ещё раз или свяжитесь с нами
+          по телефону{' '}
+          <a href={SITE.phoneHref} className="text-rose-500 underline whitespace-nowrap">
+            {SITE.phoneDisplay}
+          </a>.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link

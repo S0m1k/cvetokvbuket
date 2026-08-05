@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import { SITE } from '@/lib/site';
 
 export const metadata = {
-  title: 'Политика cookie — Floree',
+  title: 'Политика cookie',
 };
 
 export default function CookiesPage() {
@@ -39,7 +40,7 @@ export default function CookiesPage() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="p-3 border border-gray-100 font-mono text-xs">floree-cart</td>
+                    <td className="p-3 border border-gray-100 font-mono text-xs">cvetok-cart</td>
                     <td className="p-3 border border-gray-100">Функциональный</td>
                     <td className="p-3 border border-gray-100">Хранение содержимого корзины (localStorage)</td>
                     <td className="p-3 border border-gray-100">До очистки браузера</td>
@@ -68,7 +69,7 @@ export default function CookiesPage() {
 
           <section>
             <h2 className="font-serif text-xl font-bold text-gray-800 mb-3">Контакты</h2>
-            <p>По вопросам использования cookie: <a href="tel:+79930750577" className="text-rose-500 underline">+7 993 075 05 77</a></p>
+            <p>По вопросам использования cookie: <a href={SITE.phoneHref} className="text-rose-500 underline">{SITE.phoneDisplay}</a></p>
           </section>
         </div>
       </div>

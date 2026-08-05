@@ -2,15 +2,15 @@ import { redirect } from 'next/navigation';
 import CatalogView from '@/components/CatalogView';
 import { getRecipes, getCategories } from '@/lib/catalog';
 import { orderCategories } from '@/lib/categoryOrder';
+import { SITE } from '@/lib/site';
 
 export const metadata = {
-  title: 'Купить букет в Санкт-Петербурге — каталог Floree | Доставка за 2 часа',
-  description:
-    'Каталог авторских букетов Floree в Санкт-Петербурге. Свежие цветы, сборка по рецепту флориста, доставка по СПб за 2 часа. Розы, пионы, тюльпаны и композиции.',
+  title: 'Купить букет в Санкт-Петербурге — каталог',
+  description: `Каталог авторских букетов «${SITE.name}» в Санкт-Петербурге. Свежие цветы, авторская сборка, бережная доставка по СПб. Розы, пионы, тюльпаны и композиции.`,
   openGraph: {
-    title: 'Каталог букетов Floree — купить в СПб с доставкой',
-    description: 'Авторские букеты с доставкой за 2 часа по Санкт-Петербургу.',
-    url: 'https://floree.ru/catalog',
+    title: `Каталог букетов «${SITE.name}» — купить в СПб с доставкой`,
+    description: 'Авторские букеты с бережной доставкой по Санкт-Петербургу.',
+    url: `${SITE.url}/catalog`,
     type: 'website' as const,
   },
 };
@@ -39,10 +39,10 @@ export default async function CatalogPage({ searchParams }: Props) {
             className="serif"
             style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            Букеты Floree
+            Каталог
           </h1>
           <p className="mt-3" style={{ color: 'var(--ink-3)', fontSize: '1rem' }}>
-            Выберите букет — соберём по рецепту и доставим в течение 2 часов
+            Выберите букет — соберём и бережно доставим
           </p>
         </div>
       </div>

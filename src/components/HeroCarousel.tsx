@@ -4,33 +4,33 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { SOCIALS } from '@/lib/socials';
 
-// Square studio photos — the same source fills both the wide desktop frame and
-// the tall mobile frame (object-fit: cover crops to each).
+// Фото студии «Цветок в букет» (со старого таплинка клиента) — один источник
+// заполняет и широкий десктопный, и высокий мобильный кадр (object-fit: cover).
 const SLIDES = [
   {
-    imgDesktop: '/hero/slide-1.jpg',
-    imgMobile: '/hero/slide-1.jpg',
-    alt: 'Авторский букет Floree — цветочная студия Санкт-Петербург',
+    imgDesktop: '/products/hero_70469961.webp',
+    imgMobile: '/products/hero_70469961.webp',
+    alt: 'Авторский букет — «Цветок в букет», доставка цветов в Санкт-Петербурге',
   },
   {
-    imgDesktop: '/hero/slide-2.jpg',
-    imgMobile: '/hero/slide-2.jpg',
-    alt: 'Авторский букет Floree — свежие цветы с доставкой по СПб',
+    imgDesktop: '/products/13087203_0_9b6570634111.jpg',
+    imgMobile: '/products/13087203_0_9b6570634111.jpg',
+    alt: 'Букет «Кустовые пионовидные» — свежие цветы с доставкой по СПб',
   },
   {
-    imgDesktop: '/hero/slide-3.jpg',
-    imgMobile: '/hero/slide-3.jpg',
-    alt: 'Флористическая студия Floree — Полтавский проезд, 2',
+    imgDesktop: '/products/13087053_0_32f970632940.jpg',
+    imgMobile: '/products/13087053_0_32f970632940.jpg',
+    alt: 'Букет «Облако нежности» — студия «Цветок в букет»',
   },
   {
-    imgDesktop: '/hero/slide-4.jpg',
-    imgMobile: '/hero/slide-4.jpg',
-    alt: 'Букет из свежих цветов — Floree Санкт-Петербург',
+    imgDesktop: '/products/13086710_0_6b9e70629916.jpg',
+    imgMobile: '/products/13086710_0_6b9e70629916.jpg',
+    alt: 'Композиция «Очарование» — авторская флористика',
   },
   {
-    imgDesktop: '/hero/slide-5.jpg',
-    imgMobile: '/hero/slide-5.jpg',
-    alt: 'Авторская флористика Floree — заказ онлайн',
+    imgDesktop: '/products/13085874_0_9ac770623098.jpg',
+    imgMobile: '/products/13085874_0_9ac770623098.jpg',
+    alt: 'Букет «Розовый фреш» — заказ онлайн с доставкой',
   },
 ];
 

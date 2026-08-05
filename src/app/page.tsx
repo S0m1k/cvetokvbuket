@@ -7,22 +7,21 @@ import Ticker from '@/components/Ticker';
 import RecipeCard from '@/components/RecipeCard';
 import { Recipe, RecipeCategory } from '@/types';
 import { orderCategories, FALLBACK_CATEGORY_TITLES } from '@/lib/categoryOrder';
+import { SITE, DELIVERY, FAQ } from '@/lib/site';
+import { SOCIALS } from '@/lib/socials';
 
 export const metadata: Metadata = {
-  title: 'Floree — цветочная студия в Санкт-Петербурге | Купить букет с доставкой',
-  description: 'Флористическая студия Floree в Санкт-Петербурге. Авторские букеты с доставкой по СПб за 2 часа. Свежие цветы, индивидуальный подход. Полтавский проезд, 2, м. Площадь Восстания.',
+  title: `${SITE.name} — доставка цветов в Санкт-Петербурге | Авторские букеты`,
+  description: `Авторские букеты, гелиевые шары, вазы и декор с доставкой по СПб. Студия «${SITE.name}»: ${SITE.addresses.join(' и ')}. Ежедневно ${SITE.hoursShort}.`,
   openGraph: {
-    title: 'Floree — цветочная студия в Санкт-Петербурге',
-    description: 'Авторские букеты с доставкой по СПб за 2 часа. Свежие цветы, индивидуальный подход.',
-    url: 'https://floree.ru',
+    title: `${SITE.name} — доставка цветов в Санкт-Петербурге`,
+    description: 'Авторские букеты с доставкой. Мы не копируем свои работы — каждый букет единственный.',
+    url: SITE.url,
     type: 'website',
   },
 };
 
 const API_URL = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-
-// Shown only when the backend returns no categories (dev / API down).
-const FALLBACK_CATEGORIES = FALLBACK_CATEGORY_TITLES;
 
 async function getCategories(): Promise<RecipeCategory[]> {
   try {
@@ -49,19 +48,23 @@ async function getRecipes(): Promise<Recipe[]> {
 export default async function HomePage() {
   const [categories, recipes] = await Promise.all([getCategories(), getRecipes()]);
   const orderedCategories = orderCategories(categories);
-  const popular = recipes.slice(0, 10);
+  // Предзаказные позиции (редкие цветы) не попадают в «Популярное» — лента
+  // должна продавать то, что можно получить сегодня.
+  const popular = recipes
+    .filter((r) => !(r.attributes.description || '').toLowerCase().includes('предзаказ'))
+    .slice(0, 10);
 
   return (
     <div style={{ background: 'var(--paper)', color: 'var(--ink)' }}>
       {/* Hero photo carries no text by design — keep the page's h1 for search engines and screen readers. */}
       <h1 className="sr-only">
-        Floree — цветочная студия в Санкт-Петербурге. Авторские букеты с доставкой.
+        {SITE.name} — доставка цветов в Санкт-Петербурге. Авторские букеты, гелиевые шары, вазы и декор.
       </h1>
-      {/* HERO — фото + панель (заказ / соцсети) */}
+      {/* HERO — фото + панель (заказ / мессенджеры) */}
       <HeroCarousel />
 
       {/* КАТЕГОРИИ — активные кнопки под фото */}
-      <section className="home-cats" aria-label="Категории букетов">
+      <section className="home-cats" aria-label="Категории каталога">
         <Reveal kind="up">
           <div className="home-cats__row">
             {orderedCategories.length > 0
@@ -75,7 +78,7 @@ export default async function HomePage() {
                     {c.attributes.title}
                   </Link>
                 ))
-              : FALLBACK_CATEGORIES.map((title) => (
+              : FALLBACK_CATEGORY_TITLES.map((title) => (
                   <Link key={title} href="/catalog" className="cat-pill display" data-hover>
                     {title}
                   </Link>
@@ -96,7 +99,7 @@ export default async function HomePage() {
         <span className="home-subnav__dot">·</span>
         <a href="#popular" data-hover>Популярные букеты</a>
         <span className="home-subnav__dot">·</span>
-        <a href="#reviews" data-hover>Отзывы</a>
+        <a href="#faq" data-hover>Вопросы</a>
         <span className="home-subnav__dot">·</span>
         <a href="#contacts" data-hover>Контакты</a>
       </nav>
@@ -105,12 +108,12 @@ export default async function HomePage() {
       <section className="ed-story" id="about">
         <div className="ed-story__media">
           <MaskImage
-            src="/about-studio.jpg"
-            alt="Цветочная студия Floree"
+            src="/products/13086710_0_6b9e70629916.jpg"
+            alt={`Авторская композиция — студия «${SITE.name}»`}
             aspect="4/5"
           />
           <div className="ed-story__caption mono">
-            &darr; Полтавский проезд, 2 &middot; мастерская
+            &darr; {SITE.addresses[0]} &middot; студия
           </div>
         </div>
         <div className="ed-story__copy">
@@ -119,25 +122,26 @@ export default async function HomePage() {
           </Reveal>
           <Reveal kind="up" delay={120}>
             <h2 className="ed-story__title display">
-              Уютная студия<br />в&nbsp;центре <em>города</em>
+              Каждый букет&nbsp;&mdash;<br />единственный <em>в&nbsp;своём роде</em>
             </h2>
           </Reveal>
           <Reveal kind="up" delay={200}>
             <p className="ed-story__lede">
-              Floree&nbsp;&mdash; это уютная цветочная студия в&nbsp;центре города, где мы&nbsp;всегда
-              встретим вас с&nbsp;улыбкой и&nbsp;поможем с&nbsp;выбором «того&nbsp;самого» букета.
-              Завоевать ваше доверие&nbsp;&mdash; наша главная задача.
+              «{SITE.name}»&nbsp;&mdash; цветочная студия в&nbsp;Приморском районе Петербурга.
+              Все букеты на&nbsp;сайте&nbsp;&mdash; авторские: мы&nbsp;не&nbsp;копируем свои
+              работы, а&nbsp;создаём уникальное произведение для каждого клиента,
+              вкладывая частичку своей души.
             </p>
           </Reveal>
           <Reveal kind="up" delay={280}>
-            <p className="ed-story__sub display">Что мы для этого делаем?</p>
+            <p className="ed-story__sub display">Почему нам доверяют?</p>
             <ul className="ed-story__bullets">
-              <li>Сотрудничаем с&nbsp;проверенными поставщиками и&nbsp;выбираем только качественные цветы.</li>
-              <li>Внимательно фиксируем все детали и&nbsp;пожелания, а&nbsp;перед отправкой присылаем фото букета для согласования.</li>
-              <li>Отправляем букет на&nbsp;воде (аквапак / аквабокс) и&nbsp;в&nbsp;транспортировочной коробке.</li>
-              <li>К&nbsp;букету крепим конверт с&nbsp;инструкцией по&nbsp;уходу и&nbsp;кризал.</li>
-              <li>Можем адаптировать букет из&nbsp;каталога под ваш бюджет или предложим достойную альтернативу.</li>
-              <li>Дарим кэшбэк баллами с&nbsp;каждого заказа&nbsp;&mdash; 1&nbsp;балл&nbsp;=&nbsp;1&nbsp;&#8381;.</li>
+              <li>Работаем только со&nbsp;свежими цветами и&nbsp;проверенными поставщиками.</li>
+              <li>Если каких-то цветов нет в&nbsp;наличии&nbsp;&mdash; подберём и&nbsp;согласуем достойную замену, сохранив гамму и&nbsp;настроение букета.</li>
+              <li>Отправляем букеты в&nbsp;аквабоксе и&nbsp;удобной переноске.</li>
+              <li>Подтверждаем заказ в&nbsp;течение 15&nbsp;минут и&nbsp;присылаем фото готового букета.</li>
+              <li>Кроме букетов&nbsp;&mdash; гелиевые шары, вазы, свечи и&nbsp;декор к&nbsp;любому поводу.</li>
+              <li>Редкие цветы (пионы, эустома, ромашки)&nbsp;&mdash; привезём под ваш запрос по&nbsp;предзаказу.</li>
             </ul>
           </Reveal>
           <Reveal kind="up" delay={360}>
@@ -150,7 +154,7 @@ export default async function HomePage() {
       </section>
 
       {/* TICKER — живой разделитель */}
-      <Ticker items={['Цветы дня', 'Свадебная флористика', 'Подписка', 'Корпоративные заказы', 'Доставка по СПб']} speed={22} />
+      <Ticker items={['Букеты и композиции', 'Гелиевые шары', 'Вазы и декор', 'Пионы по предзаказу', 'Доставка по СПб']} speed={22} />
 
       {/* ПОПУЛЯРНЫЕ БУКЕТЫ — боковая лента */}
       {popular.length > 0 && (
@@ -177,25 +181,105 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ДОСТАВКА — три условия */}
+      <section className="home-delivery" aria-label="Условия доставки" style={{ maxWidth: 1500, margin: '0 auto', padding: '72px 40px 24px' }}>
+        <Reveal kind="up">
+          <div className="eyebrow">&mdash; Доставка</div>
+          <h2 className="display" style={{ fontSize: 'clamp(34px, 4vw, 56px)', margin: '14px 0 36px' }}>
+            Бережно и&nbsp;вовремя
+          </h2>
+        </Reveal>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
+          {[
+            { t: 'Способ доставки', d: DELIVERY.method },
+            { t: 'Временные интервалы', d: DELIVERY.intervals },
+            { t: 'Самовывоз', d: DELIVERY.pickup },
+          ].map((c, i) => (
+            <Reveal key={c.t} kind="up" delay={i * 120}>
+              <div style={{ background: 'var(--paper-2)', border: '1px solid var(--line-2)', padding: '28px 26px', height: '100%' }}>
+                <div className="serif" style={{ fontSize: 22, marginBottom: 12 }}>{c.t}</div>
+                <p style={{ color: 'var(--ink-2)', lineHeight: 1.65, fontSize: 15 }}>{c.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal kind="up" delay={160}>
+          <p style={{ color: 'var(--ink-3)', fontSize: 14, marginTop: 18 }}>
+            {DELIVERY.pricing}{' '}
+            <Link href="/shipping" data-hover style={{ color: 'var(--ink)', textDecoration: 'underline' }}>
+              Подробнее о доставке и оплате
+            </Link>
+          </p>
+        </Reveal>
+      </section>
+
+      {/* ПОПУЛЯРНЫЕ ВОПРОСЫ */}
+      <section id="faq" className="home-faq" style={{ maxWidth: 900, margin: '0 auto', padding: '72px 40px' }}>
+        <Reveal kind="up">
+          <div className="eyebrow" style={{ textAlign: 'center' }}>&mdash; FAQ</div>
+          <h2 className="display" style={{ fontSize: 'clamp(34px, 4vw, 56px)', textAlign: 'center', margin: '14px 0 40px' }}>
+            Популярные вопросы
+          </h2>
+        </Reveal>
+        <div>
+          {FAQ.map((f, i) => (
+            <Reveal key={f.q} kind="up" delay={i * 80}>
+              <details
+                style={{ borderBottom: '1px solid var(--line)', padding: '4px 0' }}
+                {...(i === 0 ? { open: true } : {})}
+              >
+                <summary
+                  className="serif"
+                  data-hover
+                  style={{ fontSize: 20, padding: '18px 8px', cursor: 'pointer', listStyle: 'none', color: 'var(--ink)' }}
+                >
+                  {f.q}
+                </summary>
+                <p style={{ color: 'var(--ink-2)', lineHeight: 1.7, padding: '0 8px 20px', maxWidth: '70ch' }}>
+                  {f.a}
+                </p>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* КАК НАС НАЙТИ — Яндекс карта */}
       <section id="contacts" className="home-contacts" style={{ maxWidth: 1500, margin: '0 auto' }}>
         <Reveal kind="up">
           <div className="eyebrow">&mdash; Как нас найти</div>
-          <h2 className="display" style={{ fontSize: 'clamp(44px, 5.5vw, 84px)', margin: '16px 0', lineHeight: 1 }}>
-            Полтавский проезд,&nbsp;<em style={{ fontStyle: 'normal', color: 'var(--plum)' }}>2</em>
+          <h2 className="display" style={{ fontSize: 'clamp(38px, 5vw, 72px)', margin: '16px 0', lineHeight: 1.05 }}>
+            {SITE.addresses[0]}<br />
+            <em style={{ fontStyle: 'normal', color: 'var(--plum)' }}>и {SITE.addresses[1]}</em>
           </h2>
-          <p style={{ color: 'var(--ink-2)', fontSize: 17, maxWidth: '50ch', margin: '0 0 16px' }}>
-            Санкт-Петербург, м.&nbsp;Площадь Восстания. Ежедневно 09:00&nbsp;&mdash; 21:00.
+          <p style={{ color: 'var(--ink-2)', fontSize: 17, maxWidth: '52ch', margin: '0 0 16px' }}>
+            {SITE.city}, {SITE.district}. {SITE.hours}.
           </p>
-          <p style={{ color: 'var(--ink-2)', fontSize: 17, maxWidth: '50ch', margin: '0 0 40px' }}>
-            Связаться с&nbsp;нами: <a href="tel:+79930750577" data-hover style={{ color: 'inherit' }}>+7&nbsp;(993)&nbsp;075-05-77</a>
+          <p style={{ color: 'var(--ink-2)', fontSize: 17, maxWidth: '52ch', margin: '0 0 24px' }}>
+            Связаться с&nbsp;нами:{' '}
+            <a href={SITE.phoneHref} data-hover style={{ color: 'inherit' }}>{SITE.phoneDisplay}</a>
           </p>
+          <div style={{ display: 'flex', gap: 12, margin: '0 0 40px' }}>
+            {SOCIALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                className="fl-social"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                data-hover
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
         </Reveal>
         <Reveal kind="fade" delay={120}>
           <div className="contacts-map" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bone)', border: '1px solid var(--line)' }}>
             <iframe
-              src="https://yandex.ru/map-widget/v1/-/CPcJFGm~"
-              title="Floree на Яндекс Картах"
+              src={SITE.mapWidget}
+              title={`${SITE.name} на Яндекс Картах`}
               width="100%"
               height="100%"
               style={{ border: 0, display: 'block', filter: 'grayscale(0.2)' }}
@@ -210,49 +294,12 @@ export default async function HomePage() {
               borderTop: '1px solid var(--line)'
             }}>
               <span>Данные Яндекс Карт</span>
-              <a href="https://yandex.ru/maps/-/CPcJFGm~" target="_blank" rel="noopener" data-hover style={{ color: 'var(--ink-3)', textDecoration: 'none' }}>
+              <a href={SITE.mapLink} target="_blank" rel="noopener" data-hover style={{ color: 'var(--ink-3)', textDecoration: 'none' }}>
                 Открыть в Яндекс Картах &rarr;
               </a>
             </div>
           </div>
         </Reveal>
-      </section>
-
-      {/* ОТЗЫВЫ — лента */}
-      <section id="reviews" className="ed-reviews">
-        <Reveal kind="up">
-          <div className="eyebrow" style={{ textAlign: 'center' }}>&mdash; Отзывы</div>
-          <h2 className="ed-reviews__title display">Отзывы о&nbsp;нашей студии</h2>
-        </Reveal>
-        <div className="ed-reviews__grid">
-          {[
-            {
-              name: 'Даниил',
-              src: 'Яндекс Карты',
-              text: 'Я был просто в восторге от букета, который заказал в этом сервисе! Цветы были настолько свежие и красивые, словно только что с грядки. Аромат стоял на всю комнату! Композиция была собрана со вкусом и выглядела даже лучше, чем на фотографии на сайте. Однозначно рекомендую, если хотите порадовать близких по-настоящему!',
-            },
-            {
-              name: 'София',
-              src: 'Instagram',
-              text: 'Заказывала букет для мамы на День рождения, находясь в другом городе. Очень переживала, что доставка задержится или букет будет выглядеть неважно. Но всё прошло идеально! Заказ оформила онлайн быстро и легко, оплатила тоже без проблем. Курьер приехал точно в указанное время, позвонил заранее. Мама была в восторге от цветов! Спасибо за отличный сервис и спокойствие!',
-            },
-            {
-              name: 'Анастасия',
-              src: 'Яндекс Карты',
-              text: 'В процессе оформления заказа возникла небольшая проблема с выбором времени доставки, но сотрудники сервиса очень быстро отреагировали и предложили оптимальное решение. Было приятно видеть такую клиентоориентированность и готовность помочь. Букет доставили вовремя, он был очень красивым и соответствовал моим ожиданиям. Чувствуется, что компания заботится о своей репутации.',
-            },
-          ].map((r, i) => (
-            <Reveal key={i} kind="up" delay={i * 120}>
-              <figure className="ed-review">
-                <blockquote className="ed-review__text">«{r.text}»</blockquote>
-                <figcaption className="ed-review__meta">
-                  <span className="ed-review__name serif">{r.name}</span>
-                  <span className="ed-review__src mono">Источник: {r.src}</span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* CTA */}
@@ -264,12 +311,20 @@ export default async function HomePage() {
               <em>не&nbsp;как у&nbsp;всех?</em>
             </h2>
             <p className="ed-cta__p">
-              Напишите нам&nbsp;&mdash; обсудим повод, цвет и&nbsp;настроение.
-              Соберём что-то ваше.
+              Напишите нам в&nbsp;WhatsApp или Telegram&nbsp;&mdash; обсудим повод,
+              цвет и&nbsp;настроение. Соберём что-то ваше.
             </p>
-            <a href="tel:+79930750577" className="btn btn--filled" data-hover style={{ borderColor: 'var(--paper)', background: 'var(--paper)', color: 'var(--ink)' }}>
-              +7 993 075 05 77
-            </a>
+            <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--filled" data-hover style={{ borderColor: 'var(--paper)', background: 'var(--paper)', color: 'var(--ink)' }}>
+                WhatsApp
+              </a>
+              <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" className="btn" data-hover style={{ borderColor: 'var(--paper)', color: 'var(--paper)' }}>
+                Telegram
+              </a>
+              <a href={SITE.phoneHref} className="btn" data-hover style={{ borderColor: 'var(--paper)', color: 'var(--paper)' }}>
+                {SITE.phoneDisplay}
+              </a>
+            </div>
           </div>
         </Reveal>
       </section>

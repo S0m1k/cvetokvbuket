@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CatalogView from '@/components/CatalogView';
 import { getRecipes, getCategories, getCategoryBySlug } from '@/lib/catalog';
+import { SITE } from '@/lib/site';
 
 interface Props {
   params: { category: string };
@@ -10,16 +11,16 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = await getCategoryBySlug(params.category);
-  if (!category) return { title: 'Категория не найдена — Floree' };
+  if (!category) return { title: 'Категория не найдена' };
   const title = category.attributes.title;
   return {
-    title: `${title} — купить в Санкт-Петербурге с доставкой | Floree`,
-    description: `Букеты категории «${title}» от Floree. Сборка по рецепту флориста, доставка по СПб за 2 часа.`,
-    alternates: { canonical: `https://floree.ru/catalog/${params.category}` },
+    title: `${title} — купить в Санкт-Петербурге с доставкой`,
+    description: `Букеты категории «${title}» от «${SITE.name}». Авторская сборка, бережная доставка по СПб.`,
+    alternates: { canonical: `${SITE.url}/catalog/${params.category}` },
     openGraph: {
-      title: `${title} — букеты Floree`,
-      description: `Букеты «${title}» с доставкой за 2 часа по Санкт-Петербургу.`,
-      url: `https://floree.ru/catalog/${params.category}`,
+      title: `${title} — букеты «${SITE.name}»`,
+      description: `Букеты «${title}» с бережной доставкой по Санкт-Петербургу.`,
+      url: `${SITE.url}/catalog/${params.category}`,
       type: 'website',
     },
   };
@@ -50,7 +51,7 @@ export default async function CategoryPage({ params }: Props) {
             {category.attributes.title}
           </h1>
           <p className="mt-3" style={{ color: 'var(--ink-3)', fontSize: '1rem' }}>
-            Соберём по рецепту и доставим в течение 2 часов
+            Соберём букет и бережно доставим в согласованное время
           </p>
         </div>
       </div>

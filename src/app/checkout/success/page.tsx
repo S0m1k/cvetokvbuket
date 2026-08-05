@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
+import { SITE } from '@/lib/site';
 
-export const metadata = { title: 'Заказ оплачен — Floree' };
+export const metadata = { title: 'Заказ оплачен' };
 
 export default function SuccessPage() {
   return (
@@ -12,7 +13,7 @@ export default function SuccessPage() {
         </div>
         <h1 className="font-serif text-3xl font-bold text-gray-800 mb-3">Оплата прошла!</h1>
         <p className="text-gray-500 leading-relaxed mb-8">
-          Спасибо за заказ! Мы уже готовим ваш букет и свяжемся с вами для подтверждения времени доставки.
+          Спасибо за заказ! Менеджер свяжется с вами в течение 15 минут для подтверждения деталей и времени доставки.
         </p>
         <Link
           href="/"

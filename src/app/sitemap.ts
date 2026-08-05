@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getCategories } from '@/lib/catalog';
 
-const BASE_URL = 'https://floree.ru';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://cvetokvbuket.ru';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [

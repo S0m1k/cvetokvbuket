@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import AddToCartButton from './AddToCartButton';
 import { CartItem, RecipeVariant } from '@/types';
+import { SITE } from '@/lib/site';
 
 interface Props {
   recipeId: string;
@@ -37,7 +38,7 @@ export default function RecipePurchase({ recipeId, title, imageUrl, fallbackPric
     <div>
       {showSwitcher && (
         <div className="mb-6">
-          <p className="eyebrow mb-3" style={{ color: 'var(--ink-3)' }}>Количество</p>
+          <p className="eyebrow mb-3" style={{ color: 'var(--ink-3)' }}>Вариант</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {priced.map((v) => {
               const active = selected?.swvId === v.swvId;
@@ -65,13 +66,32 @@ export default function RecipePurchase({ recipeId, title, imageUrl, fallbackPric
         </div>
       )}
 
-      <div className="mb-8" style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
-        <span className="serif" style={{ fontSize: '2rem', color: 'var(--plum)' }}>
-          {formatPrice(price)} ₽
-        </span>
-      </div>
+      {price > 0 ? (
+        <>
+          <div className="mb-8" style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+            <span className="serif" style={{ fontSize: '2rem', color: 'var(--plum)' }}>
+              {formatPrice(price)} ₽
+            </span>
+          </div>
 
-      <AddToCartButton item={cartItem} />
+          <AddToCartButton item={cartItem} />
+        </>
+      ) : (
+        // Индивидуальный букет «по запросу» — цена обсуждается с флористом.
+        <div className="mb-8">
+          <p className="serif mb-4" style={{ fontSize: '1.6rem', color: 'var(--plum)' }}>
+            Цена по запросу
+          </p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--filled" data-hover>
+              Обсудить в WhatsApp
+            </a>
+            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" className="btn" data-hover>
+              Telegram
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

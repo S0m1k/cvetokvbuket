@@ -3,27 +3,32 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════
-   Floree — Design Tokens
+   «Цветок в букет» — Design Tokens
+   Палитра бренда с таплинка клиента: тёплый крем + ботанический зелёный.
+   Имена переменных сохранены от базовой темы, чтобы весь CSS ниже работал
+   без правок: --rose→шалфейный зелёный, --plum→тёмно-зелёный акцент.
    ═══════════════════════════════════════════ */
 :root {
-  --paper: #FBFAF7;
-  --paper-2: #F4F2EC;
-  --bone: #ECEAE3;
-  --ink: #1A1A1C;
-  --ink-2: #3A3A3D;
-  --ink-3: #7A7A7E;
-  --line: rgba(26,26,28,0.14);
-  --line-2: rgba(26,26,28,0.08);
+  --paper: #FFFAF4;
+  --paper-2: #F7F5F2;
+  --bone: #EBDECE;
+  --ink: #143211;
+  --ink-2: #3C4C38;
+  --ink-3: #5D755D;
+  --line: rgba(20,50,17,0.16);
+  --line-2: rgba(20,50,17,0.08);
 
-  --rose: #C8A6A0;
-  --rose-2: #E5CFC9;
-  --rose-3: #F4E8E5;
-  --plum: #6B4A48;
-  --cocoa: #44332C;
+  --rose: #6F7F62;
+  --rose-2: #A9B69E;
+  --rose-3: #E9EDE3;
+  --plum: #5D755D;
+  --cocoa: #143211;
 
   --ease: cubic-bezier(.2,.7,.2,1);
 
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Дисплейный шрифт бренда = Forum (как заголовки на таплинке клиента). */
+  --font-display: var(--font-serif);
 }
 
 * { box-sizing: border-box; }
@@ -38,13 +43,12 @@ body {
 
 .serif { font-family: var(--font-serif), "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; }
 .mono  { font-family: var(--font-mono), ui-monospace, monospace; }
-/* Display face — condensed uppercase (Bebas Neue Cyrillic stand-in via Oswald). */
+/* Display face — Forum, фирменный заголовочный шрифт «Цветок в букет». */
 .display {
-  font-family: var(--font-display), "Bebas Neue", "Oswald", var(--font-sans), sans-serif;
-  text-transform: uppercase;
+  font-family: var(--font-display), "Forum", var(--font-serif), serif;
   letter-spacing: 0.02em;
-  font-weight: 500;
-  line-height: 0.98;
+  font-weight: 400;
+  line-height: 1.02;
 }
 .eyebrow {
   font-family: var(--font-mono), ui-monospace, monospace;

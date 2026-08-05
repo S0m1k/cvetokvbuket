@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import RecipePurchase from '@/components/RecipePurchase';
 import { RecipeDetail } from '@/types';
+import { SITE } from '@/lib/site';
 
 const API_URL = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -18,17 +19,17 @@ async function getRecipe(id: string): Promise<RecipeDetail | null> {
 
 export async function generateMetadata({ params }: Props) {
   const recipe = await getRecipe(params.id);
-  if (!recipe) return { title: 'Букет не найден — Floree', robots: { index: false } };
+  if (!recipe) return { title: 'Букет не найден', robots: { index: false } };
   const title = recipe.attributes.title;
   const description = recipe.attributes.description
-    || `Купить букет «${title}» в Санкт-Петербурге с доставкой за 2 часа. Флористическая студия Floree — свежие цветы, авторская сборка.`;
+    || `Купить букет «${title}» в Санкт-Петербурге с доставкой. «${SITE.name}» — свежие цветы, авторская сборка, бережная доставка.`;
   return {
-    title: `${title} — купить букет в СПб | Floree`,
+    title: `${title} — купить в СПб с доставкой`,
     description,
     openGraph: {
-      title: `${title} — Floree`,
+      title: `${title} — ${SITE.name}`,
       description,
-      url: `https://floree.ru/recipe/${params.id}`,
+      url: `${SITE.url}/recipe/${params.id}`,
       type: 'website' as const,
     },
   };
@@ -104,7 +105,7 @@ export default async function RecipePage({ params }: Props) {
               <span style={{ color: 'var(--ink)' }}>{recipe.attributes.title}</span>
             </p>
 
-            <h1 className="serif capitalize mb-6" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: 'var(--ink)', lineHeight: 1.1 }}>
+            <h1 className="serif mb-6" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: 'var(--ink)', lineHeight: 1.1 }}>
               {recipe.attributes.title}
             </h1>
 
@@ -137,7 +138,7 @@ export default async function RecipePage({ params }: Props) {
             )}
 
             <p style={{ color: 'var(--ink-3)', fontSize: '0.875rem' }}>
-              Соберём по рецепту и доставим в течение 2 часов после оформления заказа
+              Соберём букет и бережно доставим в согласованное время
             </p>
           </div>
         </div>

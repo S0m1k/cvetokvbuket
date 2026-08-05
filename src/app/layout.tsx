@@ -1,49 +1,35 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Montserrat, Oswald } from 'next/font/google';
+import { Forum, Inter } from 'next/font/google';
 import './globals.css';
 import SiteChrome from '@/components/SiteChrome';
+import { SITE } from '@/lib/site';
 
-const serif = Cormorant_Garamond({
+// Фирменная пара с таплинка клиента: Forum (заголовки) + Inter (текст).
+const serif = Forum({
   subsets: ['cyrillic', 'latin'],
-  weight: ['400', '600'],
-  style: ['normal', 'italic'],
+  weight: '400',
   variable: '--font-serif',
   display: 'swap',
 });
 
-const sans = Montserrat({
+const sans = Inter({
   subsets: ['cyrillic', 'latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-// Display face — condensed uppercase, full Cyrillic.
-// Stand-in for "Bebas Neue Cyrillic" from the mockup (Google's Bebas Neue has no
-// Cyrillic). Swap to a self-hosted Bebas Neue Cyrillic .woff2 via @font-face on
-// --font-display if the licensed files become available.
-const display = Oswald({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
   title: {
-    default: 'Floree — цветочная студия в Санкт-Петербурге',
-    template: '%s | Floree',
+    default: `${SITE.name} — доставка цветов в Санкт-Петербурге`,
+    template: `%s | ${SITE.name}`,
   },
-  description: 'Флористическая студия Floree в Санкт-Петербурге. Авторские букеты с доставкой по СПб. Полтавский проезд, 2.',
-  metadataBase: new URL('https://floree.ru'),
+  description: `Авторские букеты с доставкой по Санкт-Петербургу. Студия «${SITE.name}»: свежие цветы, гелиевые шары, вазы и декор. ${SITE.addresses.join(' и ')}.`,
+  metadataBase: new URL(SITE.url),
   openGraph: {
-    siteName: 'Floree',
+    siteName: SITE.name,
     locale: 'ru_RU',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@floree_spb',
   },
   robots: {
     index: true,
@@ -60,25 +46,20 @@ export const viewport: Viewport = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FlowerShop',
-  name: 'Floree',
-  description: 'Флористическая студия в Санкт-Петербурге. Авторские букеты с доставкой.',
-  url: 'https://floree.ru',
-  telephone: '+79930750577',
-  address: {
+  name: SITE.name,
+  description: 'Авторские букеты, гелиевые шары и декор с доставкой по Санкт-Петербургу.',
+  url: SITE.url,
+  telephone: SITE.phoneE164,
+  address: SITE.addresses.map((street) => ({
     '@type': 'PostalAddress',
-    streetAddress: 'Полтавский проезд, 2',
-    addressLocality: 'Санкт-Петербург',
+    streetAddress: street,
+    addressLocality: SITE.city,
     addressCountry: 'RU',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 59.9279,
-    longitude: 30.3660,
-  },
+  })),
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
-    opens: '09:00',
+    opens: '10:00',
     closes: '21:00',
   },
   priceRange: '₽₽',
@@ -86,14 +67,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${serif.variable} ${sans.variable} ${display.variable}`}>
+    <html lang="ru" className={`${serif.variable} ${sans.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col" style={{ fontFamily: 'var(--font-sans), Montserrat, -apple-system, sans-serif' }}>
+      <body className="min-h-screen flex flex-col" style={{ fontFamily: 'var(--font-sans), Inter, -apple-system, sans-serif' }}>
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

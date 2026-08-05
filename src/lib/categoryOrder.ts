@@ -1,19 +1,12 @@
 import { RecipeCategory } from '@/types';
 
-// Desired display order of recipe categories. Matched by a distinctive keyword
-// root (case-insensitive substring) rather than the exact title, so it keeps
-// working regardless of the precise wording the POS uses
-// ("Моно" → "Монобукеты", "Сборные" → "Сборные букеты", "Дополнения" →
-// "Дополнения к букетам", "Свадебные" → "Свадебная флористика и декор", …).
+// Порядок категорий «Цветок в букет». Матчим по корню слова (регистронезависимая
+// подстрока), а не по точному названию — переживёт переименования в CRM
+// («Букеты» → «Букеты и композиции», «Шары» → «Шары гелиевые», …).
 const CATEGORY_ORDER_KEYWORDS = [
-  'сезон', //     Сейчас сезон
-  'моно', //      Монобукеты
-  'сборн', //     Сборные букеты
-  'премиум', //   Премиум букеты
-  'свадеб', //    Свадебная флористика и декор
-  'композиц', //  Цветочные композиции
-  'охапк', //     Охапки
-  'дополнени', // Дополнения к букетам
+  'букет', //  Букеты и композиции
+  'шар', //    Шары гелиевые
+  'ваз', //    Вазы и декор
 ];
 
 function rankOf(title: string): number {
@@ -28,15 +21,10 @@ export function orderCategories(cats: RecipeCategory[]): RecipeCategory[] {
   return [...cats].sort((a, b) => rankOf(a.attributes.title) - rankOf(b.attributes.title));
 }
 
-// Full category titles used as the offline / API-down fallback, already in the
-// desired display order.
+// Полные названия категорий как офлайн-фолбэк (API недоступен), в нужном
+// порядке отображения.
 export const FALLBACK_CATEGORY_TITLES = [
-  'Сейчас сезон',
-  'Монобукеты',
-  'Сборные букеты',
-  'Премиум букеты',
-  'Свадебная флористика и декор',
-  'Цветочные композиции',
-  'Охапки',
-  'Дополнения к букетам',
+  'Букеты и композиции',
+  'Шары гелиевые',
+  'Вазы и декор',
 ];

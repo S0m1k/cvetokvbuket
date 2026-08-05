@@ -1,7 +1,10 @@
 import Link from 'next/link';
+import { SITE } from '@/lib/site';
+
+const SITE_HOST = SITE.url.replace(/^https?:\/\//, '');
 
 export const metadata = {
-  title: 'Политика конфиденциальности — Floree',
+  title: 'Политика конфиденциальности',
 };
 
 export default function PrivacyPage() {
@@ -22,7 +25,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="font-serif text-xl font-bold text-gray-800 mb-3">1. Общие положения</h2>
-            <p>Настоящая Политика конфиденциальности (далее — «Политика») определяет порядок обработки персональных данных пользователей сайта <strong>floree.ru</strong>, принадлежащего ИП Елисеевой Валерии Николаевне (далее — «Оператор»).</p>
+            <p>Настоящая Политика конфиденциальности (далее — «Политика») определяет порядок обработки персональных данных пользователей сайта <strong>{SITE_HOST}</strong>, принадлежащего [реквизиты ИП — заполнить] (далее — «Оператор»).</p>
             <p>Используя сайт, вы выражаете согласие с данной Политикой. Если вы не согласны с её условиями, пожалуйста, прекратите использование сайта.</p>
           </section>
 
@@ -55,7 +58,7 @@ export default function PrivacyPage() {
             <p>Ваши данные могут передаваться следующим третьим лицам:</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li><strong>АО «Т-Банк»</strong> — для обработки платежей</li>
-              <li><strong>ООО «Посифлора»</strong> — для управления заказами в CRM-системе</li>
+              <li><strong>Курьерская служба Яндекса</strong> — для доставки заказов (имя, телефон и адрес получателя)</li>
             </ul>
             <p className="mt-3">Мы не продаём и не передаём ваши персональные данные иным третьим лицам без вашего согласия, за исключением случаев, предусмотренных законодательством РФ.</p>
           </section>
@@ -74,7 +77,7 @@ export default function PrivacyPage() {
               <li>Потребовать удаления данных</li>
               <li>Отозвать согласие на обработку данных</li>
             </ul>
-            <p className="mt-3">Для реализации прав обращайтесь по телефону: <a href="tel:+79930750577" className="text-rose-500 underline">+7 993 075 05 77</a></p>
+            <p className="mt-3">Для реализации прав обращайтесь по телефону: <a href={SITE.phoneHref} className="text-rose-500 underline">{SITE.phoneDisplay}</a></p>
           </section>
 
           <section>
@@ -85,11 +88,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-serif text-xl font-bold text-gray-800 mb-3">8. Контакты</h2>
             <p>
-              ИП Елисеева Валерия Николаевна<br />
-              ИНН: 780533165824<br />
-              ОГРНИП: 325784700104187<br />
-              Адрес: Санкт-Петербург, Полтавский проезд, д. 2<br />
-              Телефон: <a href="tel:+79930750577" className="text-rose-500 underline">+7 993 075 05 77</a>
+              [реквизиты ИП — заполнить]<br />
+              ИНН: [реквизиты ИП — заполнить]<br />
+              ОГРНИП: [реквизиты ИП — заполнить]<br />
+              Адреса студий: Санкт-Петербург, Богатырский пр-т, 25к1; Гаккелевская ул., 22к1<br />
+              Телефон: <a href={SITE.phoneHref} className="text-rose-500 underline">{SITE.phoneDisplay}</a>
             </p>
           </section>
         </div>

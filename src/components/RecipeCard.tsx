@@ -11,6 +11,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(Math.round
 export default function RecipeCard({ recipe, index = 0 }: { recipe: Recipe; index?: number }) {
   const addItem = useCart((s) => s.addItem);
   const price = recipe.attributes.minPrice;
+  // Позиции «по запросу» (индивидуальный букет, цена 0) не продаются в один
+  // клик — карточка ведёт на страницу товара, там CTA в мессенджеры.
+  const isPriceOnRequest = !price || price <= 0;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -42,16 +45,20 @@ export default function RecipeCard({ recipe, index = 0 }: { recipe: Recipe; inde
           </div>
         )}
         <div className="ed-card__overlay">
-          <button className="btn btn--filled" onClick={handleAddToCart} data-hover>
-            В корзину &middot; {fmtPrice(price)}
-          </button>
+          {isPriceOnRequest ? (
+            <span className="btn btn--filled" data-hover>Обсудить букет</span>
+          ) : (
+            <button className="btn btn--filled" onClick={handleAddToCart} data-hover>
+              В корзину &middot; {fmtPrice(price)}
+            </button>
+          )}
         </div>
         <span className="ed-card__num">N&deg;{String(index + 1).padStart(2, '0')}</span>
       </Link>
       <div className="ed-card__meta">
         <div className="ed-card__row">
           <h4 className="ed-card__t">{recipe.attributes.title}</h4>
-          <span className="ed-card__price">{fmtPrice(price)}</span>
+          <span className="ed-card__price">{isPriceOnRequest ? 'По запросу' : fmtPrice(price)}</span>
         </div>
       </div>
     </article>

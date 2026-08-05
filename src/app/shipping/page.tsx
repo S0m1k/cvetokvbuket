@@ -1,21 +1,23 @@
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import { SITE, DELIVERY } from '@/lib/site';
 
 export const metadata = {
-  title: 'Доставка букетов по Санкт-Петербургу — Floree | Условия и оплата',
-  description: 'Доставка цветов и букетов по СПб ежедневно с 9:00 до 21:00. Оплата онлайн картой. Самовывоз — Полтавский проезд, 2, м. Площадь Восстания. Флористическая студия Floree.',
+  title: `Доставка букетов по Санкт-Петербургу — ${SITE.name} | Условия и оплата`,
+  description: `Доставка цветов и букетов по СПб ежедневно с 10:00 до 21:00 курьерами Яндекса. Оплата картой, по ссылке или QR. Самовывоз — Богатырский пр-т, 25к1 и Гаккелевская ул., 22к1. ${SITE.name}.`,
   openGraph: {
-    title: 'Доставка букетов по СПб — Floree',
-    description: 'Доставка цветов ежедневно с 9:00 до 21:00. Самовывоз на Полтавском проезде, 2.',
-    url: 'https://floree.ru/shipping',
+    title: `Доставка букетов по СПб — ${SITE.name}`,
+    description: 'Доставка цветов ежедневно с 10:00 до 21:00 курьерами Яндекса. Самовывоз из двух студий в Приморском районе.',
+    url: `${SITE.url}/shipping`,
     type: 'website' as const,
   },
 };
 
 const faqs = [
-  { q: 'Сколько стоит доставка?', a: 'Стоимость доставки рассчитывается индивидуально в зависимости от района и времени. Свяжитесь с нами, и мы рассчитаем стоимость.' },
-  { q: 'Можно ли заказать доставку к точному времени?', a: 'Да, при оформлении укажите желаемое время. Мы постараемся доставить точно в срок. При заказе менее чем за 2 часа время согласовывается дополнительно.' },
-  { q: 'Как оплатить заказ?', a: 'Оплата производится онлайн картой (Visa, Mastercard, МИР) через защищённый эквайринг Т-Банка. После оформления вы будете перенаправлены на страницу оплаты.' },
+  { q: 'Как осуществляется доставка?', a: `${DELIVERY.method}. ${DELIVERY.intervals}` },
+  { q: 'Сколько стоит доставка?', a: DELIVERY.pricing },
+  { q: 'Можно ли забрать заказ самостоятельно?', a: DELIVERY.pickup },
+  { q: 'Как оплатить заказ?', a: 'На сайте доступна оплата картой, по ссылке и по QR-коду через защищённый эквайринг Т-Банка. После оформления заказа мы свяжемся с вами в течение 15 минут для подтверждения и просчёта стоимости доставки.' },
   { q: 'Что если букет не понравится?', a: 'Если у вас есть претензии к букету, свяжитесь с нами в течение 24 часов после получения с фотографией — мы обязательно решим вопрос.' },
 ];
 
@@ -36,27 +38,30 @@ export default function ShippingPage() {
       <section className="pg-ship__intro">
         <Reveal kind="up">
           <p className="pg-ship__intro-lede serif">
-            Мы&nbsp;доставляем заказы ежедневно <em>с&nbsp;9:00 до&nbsp;21:00</em>.
+            Мы&nbsp;доставляем заказы ежедневно <em>с&nbsp;10:00 до&nbsp;21:00</em>.
           </p>
         </Reveal>
         <Reveal kind="up" delay={120}>
           <p className="pg-ship__intro-p">
-            Стоимость доставки рассчитывается индивидуально
-            в&nbsp;зависимости от&nbsp;времени доставки и&nbsp;отдалённости конечной точки.
+            Доставку выполняют курьеры Яндекса на&nbsp;машине. Интервал при&nbsp;оформлении заказа
+            на&nbsp;сайте&nbsp;&mdash; 1&nbsp;час. Возможна доставка к&nbsp;точному времени
+            по&nbsp;согласованию с&nbsp;менеджером.
           </p>
         </Reveal>
         <Reveal kind="up" delay={200}>
           <p className="pg-ship__intro-p">
-            Наши флористы с&nbsp;радостью сделают для&nbsp;вас предварительный расчёт
-            при&nbsp;согласовании букета.
+            Стоимость доставки рассчитывается индивидуально в&nbsp;зависимости
+            от&nbsp;отдалённости адреса, времени доставки и&nbsp;загруженности дорог.
+            После оформления заказа мы&nbsp;свяжемся с&nbsp;вами в&nbsp;течение 15&nbsp;минут
+            для подтверждения и&nbsp;просчёта стоимости.
           </p>
         </Reveal>
         <Reveal kind="up" delay={280}>
           <div className="pg-ship__note">
-            <span className="mono">&mdash; важно</span>
+            <span className="mono">&mdash; самовывоз</span>
             <p>
-              Если получателя не&nbsp;оказалось на&nbsp;месте в&nbsp;указанный промежуток времени,
-              повторный выезд курьера оплачивается дополнительно.
+              Самовывоз&nbsp;&mdash; бесплатно. Заберите заказ в&nbsp;студии:
+              Богатырский пр-т,&nbsp;25к1 или Гаккелевская&nbsp;ул.,&nbsp;22к1.
             </p>
           </div>
         </Reveal>
@@ -66,11 +71,12 @@ export default function ShippingPage() {
       <section className="pg-ship__pay">
         <Reveal kind="up">
           <div className="eyebrow">&mdash; Оплата</div>
-          <h3 className="pg-ship__pay-t serif">Напрямую на&nbsp;сайте или&nbsp;в&nbsp;магазине</h3>
+          <h3 className="pg-ship__pay-t serif">Картой, по&nbsp;ссылке или&nbsp;QR-коду</h3>
         </Reveal>
         <Reveal kind="up" delay={120}>
           <p className="pg-ship__pay-lede">
-            Оплата напрямую на&nbsp;сайте через&nbsp;удобные сервисы или&nbsp;в магазине при&nbsp;самовывозе.
+            На&nbsp;сайте доступна оплата картой, по&nbsp;ссылке и&nbsp;по&nbsp;QR-коду
+            через защищённый эквайринг Т-Банка.
           </p>
         </Reveal>
       </section>
@@ -81,7 +87,7 @@ export default function ShippingPage() {
           <Reveal kind="up">
             <div className="eyebrow">&mdash; Техническая поддержка</div>
             <h3 className="pg-ship__sup-t serif">
-              С&nbsp;9:00 до&nbsp;21:00<br />мы&nbsp;<em>на&nbsp;связи</em>.
+              С&nbsp;10:00 до&nbsp;21:00<br />мы&nbsp;<em>на&nbsp;связи</em>.
             </h3>
           </Reveal>
         </div>
@@ -92,7 +98,7 @@ export default function ShippingPage() {
               и&nbsp;решить любую проблему.
             </p>
             <div className="pg-ship__sup-lks">
-              <a href="tel:+79930750577" className="btn btn--filled" data-hover>+7&nbsp;993&nbsp;075&nbsp;05&nbsp;77</a>
+              <a href={SITE.phoneHref} className="btn btn--filled" data-hover>{SITE.phoneDisplay}</a>
               <Link href="/catalog" className="btn" data-hover>Каталог</Link>
             </div>
           </Reveal>
