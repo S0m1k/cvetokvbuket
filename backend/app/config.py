@@ -3,11 +3,18 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     database_url: str
-    posiflora_base_url: str
-    posiflora_username: str
-    posiflora_password: str
-    posiflora_store_id: str
-    posiflora_source_id: str
+    # Откуда витрина берёт каталог и куда исполняет оплаченные заказы:
+    #   local     — из собственной БД (клиентские инсталляции без вендора)
+    #   posiflora — проксирование вендорской Посифлоры (floree.ru, пока
+    #               Фаза 6 не завершена)
+    catalog_source: str = "local"
+    # Название магазина в назначении платежа ТБанк («Заказ <shop_title> #…»).
+    shop_title: str = "Floree"
+    posiflora_base_url: str = ""
+    posiflora_username: str = ""
+    posiflora_password: str = ""
+    posiflora_store_id: str = ""
+    posiflora_source_id: str = ""
     tbank_terminal_key: str
     tbank_secret_key: str
     tbank_api_url: str = "https://securepay.tinkoff.ru/v2"

@@ -1,0 +1,1897 @@
+{
+ "shop": {
+  "name": "Цветок в букет",
+  "legal_city": "Санкт-Петербург",
+  "phone": "+7 981 008-93-94",
+  "phone_raw": "+79810089394",
+  "whatsapp": "https://api.whatsapp.com/send?phone=79810089394",
+  "telegram": "https://t.me/cvetokvbuket",
+  "instagram": "https://instagram.com/cvetokvbuket/",
+  "addresses": [
+   "Богатырский пр-т, 25к1",
+   "Гаккелевская ул., 22к1"
+  ],
+  "yandex_map_oid": "44715127139",
+  "work_hours": "Ежедневно с 10:00 до 21:00",
+  "delivery": {
+   "method": "Доставку осуществляют курьеры Яндекс на машине",
+   "intervals": "Интервал при оформлении заказа на сайте — 1 час. Доставка с 10:00 до 21:00. Возможна доставка к точному времени по согласованию с менеджером.",
+   "pricing": "Стоимость доставки рассчитывается индивидуально в зависимости от отдалённости адреса, времени доставки и загруженности дорог."
+  },
+  "faq": [
+   {
+    "q": "Букет будет как на фото?",
+    "a": "Каждый цветок имеет свою индивидуальность, а все букеты, представленные на сайте — авторские. Мы не копируем свои работы, а создаём уникальное произведение для каждого клиента, вкладывая частичку своей души.\nВ случае, если каких-то цветов нет в наличии, мы подберём и согласуем достойную замену, сохранив цветовую гамму и настроение букета."
+   },
+   {
+    "q": "Как осуществляется доставка?",
+    "a": "Доставку осуществляют курьеры Яндекс. Интервал при оформлении заказа на сайте — 1 час, доставка с 10:00 до 21:00. Стоимость рассчитывается индивидуально в зависимости от адреса."
+   },
+   {
+    "q": "Как оплатить?",
+    "a": "Сайт поддерживает оплату картой, по ссылке и QR. После оформления заказа мы свяжемся с вами в течение 15 минут для подтверждения и просчёта стоимости доставки."
+   },
+   {
+    "q": "Можно ли забрать заказ самостоятельно?",
+    "a": "Да, вы можете оформить заказ к нужной дате и времени и забрать его в нашей студии по адресу Богатырский пр-т, 25к1 или Гаккелевская ул., 22к1. При оформлении выберите способ доставки «Самовывоз»."
+   },
+   {
+    "q": "Почему некоторые букеты доступны только по предзаказу?",
+    "a": "Некоторые цветы и букеты доступны только по предзаказу из-за их редкости или большого количества. Свяжитесь с нами в любом удобном мессенджере, укажите название товара и желаемую дату — мы сделаем всё возможное, чтобы привезти нужные цветы под ваш запрос."
+   }
+  ],
+  "brand": {
+   "bg": "#fffaf4",
+   "ink": "#143211",
+   "green": "#5d755d",
+   "green_alt": "#6f7f62",
+   "beige": "#ebdece",
+   "card_text": "#4c4c48",
+   "heading_font": "Forum",
+   "text_font": "Inter"
+  }
+ },
+ "categories": [
+  {
+   "key": "1969b3",
+   "title": "Букеты и композиции",
+   "slug": "bouquets"
+  },
+  {
+   "key": "1969af",
+   "title": "Шары гелиевые",
+   "slug": "balloons"
+  },
+  {
+   "key": "196dcd",
+   "title": "Вазы и декор",
+   "slug": "vases"
+  }
+ ],
+ "filter_collections": [
+  {
+   "key": "195bd6",
+   "title": "Букеты от 1500 ₽ до 2500 ₽"
+  },
+  {
+   "key": "195bd9",
+   "title": "Букеты от 2500 ₽ до 3500 ₽"
+  },
+  {
+   "key": "195bd7",
+   "title": "Букеты от 3500 ₽ до 5000 ₽"
+  },
+  {
+   "key": "195bd8",
+   "title": "Букеты от 5000 ₽"
+  },
+  {
+   "key": "19c663",
+   "title": "Пионы"
+  }
+ ],
+ "products": [
+  {
+   "id": 13059651,
+   "title": "Букет на губке #7",
+   "price": 1900,
+   "price_compare": null,
+   "description": "Нежный стильный букет на губке с ажурной эустомой\n\nШирина ~ 30 см\nВысота ~ 30 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd6",
+     "title": "Букеты от 1500 ₽ до 2500 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13059651_0_2a6670454783.jpg",
+     "src": "https://i.taplink.st/p/2/a/6/6/70454783.jpg",
+     "width": 1080,
+     "height": 1165
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12993515,
+   "title": "Букет «Сливочное мороженое»",
+   "price": 1900,
+   "price_compare": null,
+   "description": "Нежный букет комплимент с очаровательными герберами и ромашкой \n\nШирина ~ 30 см\nВысота ~ 40 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd6",
+     "title": "Букеты от 1500 ₽ до 2500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12993515_0_033569946331.jpg",
+     "src": "https://i.taplink.st/p/0/3/3/5/69946331.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1461752",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12769238,
+   "title": "Букет \"Теплые объятия\" S",
+   "price": 2000,
+   "price_compare": null,
+   "description": "Нежный, трогательный букет на губке с персиковой пионовидной розой, кремовыми диантусами и стойкой альстромерией\n\nШирина ~ 30 см\nВысота ~ 30 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd6",
+     "title": "Букеты от 1500 ₽ до 2500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12769238_0_dc5a68351618.jpg",
+     "src": "https://i.taplink.st/p/d/c/5/a/68351618.jpg",
+     "width": 1080,
+     "height": 1347
+    },
+    {
+     "local": "12769238_1_163d68351620.jpg",
+     "src": "https://i.taplink.st/p/1/6/3/d/68351620.jpg",
+     "width": 1080,
+     "height": 1441
+    },
+    {
+     "local": "12769238_2_d8f068351622.jpg",
+     "src": "https://i.taplink.st/p/d/8/f/0/68351622.jpg",
+     "width": 1080,
+     "height": 1441
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12584725,
+   "title": "Букет по вашим пожеланиям",
+   "price": 0,
+   "price_compare": null,
+   "description": "Не нашли на сайте того, что нужно? \n\nОформите данную услугу и наши флористы свяжутся с Вами, чтобы обсудить пожелания по цветам, виду и бюджету желаемого букета.\n\nСоберем для Вас идеальный букет, согласовав все детали!\n",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd6",
+     "title": "Букеты от 1500 ₽ до 2500 ₽"
+    },
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    },
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12584725_0_65f767035542.jpg",
+     "src": "https://i.taplink.st/p/6/5/f/7/67035542.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12544222,
+   "title": "Моно букет из кустовой ромашки",
+   "price": 2300,
+   "price_compare": null,
+   "description": "Нежный, воздушный букет из 7 веточек летней кустистой ромашки в стильном оформлении\n\nШирина ~ 35 см\nВысота ~ 40 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd6",
+     "title": "Букеты от 1500 ₽ до 2500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12544222_0_e59666625025.jpg",
+     "src": "https://i.taplink.st/p/e/5/9/6/66625025.jpg",
+     "width": 959,
+     "height": 1280
+    }
+   ],
+   "options": [
+    {
+     "id": "1418700",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12517337,
+   "title": "Моно букет из альстромерий",
+   "price": 2400,
+   "price_compare": null,
+   "description": "Моно из 7 веточек альстромерий в стильном оформлении\n\nШирина ~ 35 см\nВысота ~ 40 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd6",
+     "title": "Букеты от 1500 ₽ до 2500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12517337_0_a53b67593304.jpg",
+     "src": "https://i.taplink.st/p/a/5/3/b/67593304.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1418726",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13087053,
+   "title": "Букет «Облако нежности»",
+   "price": 5000,
+   "price_compare": null,
+   "description": "Пышный шикарный букет с гортензией и кустовой пионовидной розой\n\nШирина ~ 50 см\nВысота ~ 50 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13087053_0_32f970632940.jpg",
+     "src": "https://i.taplink.st/p/3/2/f/9/70632940.jpg",
+     "width": 1080,
+     "height": 1293
+    }
+   ],
+   "options": [
+    {
+     "id": "1470256",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13086713,
+   "title": "Букет «Август»",
+   "price": 3600,
+   "price_compare": null,
+   "description": "Пышный полевой букет с георгинами и экзотом\n\nШирина ~ 45 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13086713_0_456870629921.jpg",
+     "src": "https://i.taplink.st/p/4/5/6/8/70629921.jpg",
+     "width": 1080,
+     "height": 1276
+    }
+   ],
+   "options": [
+    {
+     "id": "1470243",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13086710,
+   "title": "Композиция «Очарованиe»",
+   "price": 3900,
+   "price_compare": null,
+   "description": "Нежная летняя композиция с герберами и розой\n\nШирина ~ 40\nВысота ~ 45",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13086710_0_6b9e70629916.jpg",
+     "src": "https://i.taplink.st/p/6/b/9/e/70629916.jpg",
+     "width": 1080,
+     "height": 1264
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 13085874,
+   "title": "Букет «Розовый фреш»",
+   "price": 3800,
+   "price_compare": null,
+   "description": "Нежный очаровательный букет с герберами и кустовыми розами \n\nШирина ~ 43 см\nВысота ~ 50 см ",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13085874_0_9ac770623098.jpg",
+     "src": "https://i.taplink.st/p/9/a/c/7/70623098.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1470083",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13083571,
+   "title": "Букет «Солнце в саду»",
+   "price": 4300,
+   "price_compare": null,
+   "description": "Пышный яркий букет с подсолнухом, пионовидными розами и ромашками\n\nШирина ~ 45 см\nВысота ~  45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13083571_0_e6dc70612327.jpg",
+     "src": "https://i.taplink.st/p/e/6/d/c/70612327.jpg",
+     "width": 1080,
+     "height": 1186
+    }
+   ],
+   "options": [
+    {
+     "id": "1470029",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13005139,
+   "title": "Букет «Твое тепло»",
+   "price": 4300,
+   "price_compare": null,
+   "description": "Очаровательный летний букет с пионовидной розой Кахала, кустовой ромашкой и краспедией\n\nШирина ~ 45 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13005139_0_384770037242.jpg",
+     "src": "https://i.taplink.st/p/3/8/4/7/70037242.jpg",
+     "width": 1080,
+     "height": 1292
+    },
+    {
+     "local": "13005139_1_aee670037243.jpg",
+     "src": "https://i.taplink.st/p/a/e/e/6/70037243.jpg",
+     "width": 1080,
+     "height": 1573
+    }
+   ],
+   "options": [
+    {
+     "id": "1463383",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12996129,
+   "title": "Букет «Нежная вуаль»",
+   "price": 3500,
+   "price_compare": null,
+   "description": "Нежный букет с герберами, розой  и гортензией \n\nШирина ~ 40 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd7",
+     "title": "Букеты от 3500 ₽ до 5000 ₽"
+    },
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12996129_0_e3ba69967832.jpg",
+     "src": "https://i.taplink.st/p/e/3/b/a/69967832.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1462006",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13087203,
+   "title": "Букет «Кустовые пионовидные»",
+   "price": 5200,
+   "price_compare": null,
+   "description": "Стильный монобукет с кустовой пионовидной премиум розой\n\nШирина ~ 37 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13087203_0_9b6570634111.jpg",
+     "src": "https://i.taplink.st/p/9/b/6/5/70634111.jpg",
+     "width": 1080,
+     "height": 1314
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 13079970,
+   "title": "Моно из белой эустомы",
+   "price": 7500,
+   "price_compare": null,
+   "description": "Шикарный монобукет из белой эустомы 19 шт\n\nШирина ~ 50 см\nВысота ~ 55 см\n\n[ Данный товар доступен только по предзаказу. Чтобы оформить заказ, свяжитесь с нами в удобном для Вас мессенджере, укажите название товара и желаемую дату и время, когда понадобится букет.]\n",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": true,
+   "in_stock": false,
+   "images": [
+    {
+     "local": "13079970_0_2c4c70589130.jpg",
+     "src": "https://i.taplink.st/p/2/c/4/c/70589130.jpg",
+     "width": 1080,
+     "height": 1308
+    },
+    {
+     "local": "13079970_1_bbde70589131.jpg",
+     "src": "https://i.taplink.st/p/b/b/d/e/70589131.jpg",
+     "width": 1080,
+     "height": 1260
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12783754,
+   "title": "Корзина «Безусловная любовь»",
+   "price": 9900,
+   "price_compare": null,
+   "description": "Нежная объемная корзина с гортензией и персиковыми французскими розами \n\nШирина ~ 60\nВысота ~ 45\n\n[ Данный товар доступен только по предзаказу. Чтобы оформить заказ, свяжитесь с нами в удобном для Вас мессенджере, укажите название товара и желаемую дату и время, когда понадобится букет.]\n",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    }
+   ],
+   "is_preorder": true,
+   "in_stock": false,
+   "images": [
+    {
+     "local": "12783754_0_02f068461145.jpg",
+     "src": "https://i.taplink.st/p/0/2/f/0/68461145.jpg",
+     "width": 1080,
+     "height": 1204
+    },
+    {
+     "local": "12783754_1_ee7d68461146.jpg",
+     "src": "https://i.taplink.st/p/e/e/7/d/68461146.jpg",
+     "width": 1080,
+     "height": 1338
+    },
+    {
+     "local": "12783754_2_78d668461147.jpg",
+     "src": "https://i.taplink.st/p/7/8/d/6/68461147.jpg",
+     "width": 1080,
+     "height": 1302
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12582858,
+   "title": "Моно букет из кустовых ромашек XL",
+   "price": 7500,
+   "price_compare": null,
+   "description": "Нежный, воздушный букет из 25 веточек летней кустистой ромашки в стильном оформлении\n\nШирина ~ 55 см\nВысота ~ 45 см\n\n[ Данный товар доступен только по предзаказу. Чтобы оформить заказ, свяжитесь с нами в удобном для Вас мессенджере, укажите название товара и желаемую дату и время, когда понадобится букет.]",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    }
+   ],
+   "is_preorder": true,
+   "in_stock": false,
+   "images": [
+    {
+     "local": "12582858_0_e45866939367.jpg",
+     "src": "https://i.taplink.st/p/e/4/5/8/66939367.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1421567",
+     "title": "Аквабокс и переноска",
+     "price": 0
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12574386,
+   "title": "Моно букет из розовых пионов",
+   "price": 11500,
+   "price_compare": null,
+   "description": "Роскошный нежный букет из 21 розового пиона \n\nШирина ~ 45 см\nВысота ~ 45 см\n\n[ Данный товар доступен только по предзаказу. Чтобы оформить заказ, свяжитесь с нами в удобном для Вас мессенджере, укажите название товара и желаемую дату и время, когда понадобится букет.]",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    },
+    {
+     "key": "19c663",
+     "title": "Пионы"
+    }
+   ],
+   "is_preorder": true,
+   "in_stock": false,
+   "images": [
+    {
+     "local": "12574386_0_bfca66866081.jpg",
+     "src": "https://i.taplink.st/p/b/f/c/a/66866081.jpg",
+     "width": 1080,
+     "height": 1441
+    }
+   ],
+   "options": [
+    {
+     "id": "1421181",
+     "title": "Аквабокс и переноска",
+     "price": 0
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12544235,
+   "title": "Моно из 51 красной розы",
+   "price": 22950,
+   "price_compare": null,
+   "description": "Шикарный букет из стойких красных роз 70 см c оформлением под ленту\n\n[ Данный товар доступен только по предзаказу. Чтобы оформить заказ, свяжитесь с нами в удобном для Вас мессенджере, укажите название товара и желаемую дату и время, когда понадобится букет.]",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd8",
+     "title": "Букеты от 5000 ₽"
+    }
+   ],
+   "is_preorder": true,
+   "in_stock": false,
+   "images": [
+    {
+     "local": "12544235_0_a6d266625136.jpg",
+     "src": "https://i.taplink.st/p/a/6/d/2/66625136.jpg",
+     "width": 960,
+     "height": 1280
+    }
+   ],
+   "options": [
+    {
+     "id": "1418756",
+     "title": "Аквабокс и переноска",
+     "price": 0
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13083318,
+   "title": "Букет «Мелодия леса»",
+   "price": 3150,
+   "price_compare": null,
+   "description": "Полевой стойкий букет экзотом, кустовыми гвоздиками и листьями малины\n\nШирина ~ 40 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13083318_0_318670611024.jpg",
+     "src": "https://i.taplink.st/p/3/1/8/6/70611024.jpg",
+     "width": 1080,
+     "height": 1365
+    }
+   ],
+   "options": [
+    {
+     "id": "1470023",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13081513,
+   "title": "Букет «Ароматные Розы»",
+   "price": 3400,
+   "price_compare": null,
+   "description": "Нежный ароматный букет с пионовидными розами и эустомой \n\nШирина ~ 40 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13081513_0_f11b70604925.jpg",
+     "src": "https://i.taplink.st/p/f/1/1/b/70604925.jpg",
+     "width": 1080,
+     "height": 1286
+    }
+   ],
+   "options": [
+    {
+     "id": "1469820",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13042701,
+   "title": "Букет «Лесная экзотика»",
+   "price": 3250,
+   "price_compare": null,
+   "description": "Экзотический букет с леукадендроном, краспедией и альстромерией\n\nШирина ~ 40 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    },
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13042701_0_6e0f70325748.jpg",
+     "src": "https://i.taplink.st/p/6/e/0/f/70325748.jpg",
+     "width": 1080,
+     "height": 1383
+    }
+   ],
+   "options": [
+    {
+     "id": "1467295",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13025793,
+   "title": "Моно из пионовидной розы Кахала",
+   "price": 3150,
+   "price_compare": null,
+   "description": "Стильный моно букет с пионовидной розы Кахала \n\nШирина ~ 35 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13025793_0_c98170212003.jpg",
+     "src": "https://i.taplink.st/p/c/9/8/1/70212003.jpg",
+     "width": 1080,
+     "height": 1315
+    },
+    {
+     "local": "13025793_1_e9bc70212002.jpg",
+     "src": "https://i.taplink.st/p/e/9/b/c/70212002.jpg",
+     "width": 1080,
+     "height": 1207
+    }
+   ],
+   "options": [
+    {
+     "id": "1466039",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13021699,
+   "title": "Букет «Розовое облачко»",
+   "price": 3300,
+   "price_compare": null,
+   "description": "Стильный круглый букет с розовой гортензией, кустовой хризантемой и диантусами\n\nШирина ~ 40 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13021699_0_989d70182221.jpg",
+     "src": "https://i.taplink.st/p/9/8/9/d/70182221.jpg",
+     "width": 1080,
+     "height": 1384
+    }
+   ],
+   "options": [
+    {
+     "id": "1465600",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 13003324,
+   "title": "Букет «Герберки»",
+   "price": 2650,
+   "price_compare": null,
+   "description": "Светлый букет с герберами, кустовой хризантемой и диантусами\n\nШирина ~ 35 см\nВысота ~ 40 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13003324_0_b29270024342.jpg",
+     "src": "https://i.taplink.st/p/b/2/9/2/70024342.jpg",
+     "width": 1080,
+     "height": 1404
+    }
+   ],
+   "options": [
+    {
+     "id": "1463131",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12932430,
+   "title": "Букет «Объятия»",
+   "price": 3050,
+   "price_compare": null,
+   "description": "Нежный букет с кустовой хризантемой и ромашкой\n\nШирина ~ 40 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12932430_0_dfc469470967.jpg",
+     "src": "https://i.taplink.st/p/d/f/c/4/69470967.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1454279",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12876359,
+   "title": "Дуо букет с розами и ромашкой",
+   "price": 3100,
+   "price_compare": null,
+   "description": "Нежный Дуо букет в кремовых тонах с пышной пионовидной розой Кахала и воздушной ромашкой\n\nШирина ~ 30 см\nВысота ~ 50 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12876359_0_615369058171.jpg",
+     "src": "https://i.taplink.st/p/6/1/5/3/69058171.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12876359_1_3a0369058172.jpg",
+     "src": "https://i.taplink.st/p/3/a/0/3/69058172.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1447500",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12769240,
+   "title": "Букет \"Теплые объятия\" M",
+   "price": 2700,
+   "price_compare": null,
+   "description": "Нежный, трогательный букет на губке с персиковыми пионовидными розами, хризантемой, кремовыми диантусами и стойкой альстромерией\n\nШирина ~ 40 см\nВысота ~ 50 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "195bd9",
+     "title": "Букеты от 2500 ₽ до 3500 ₽"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12769240_0_49c668351656.jpg",
+     "src": "https://i.taplink.st/p/4/9/c/6/68351656.jpg",
+     "width": 1080,
+     "height": 1441
+    },
+    {
+     "local": "12769240_1_669a68351657.jpg",
+     "src": "https://i.taplink.st/p/6/6/9/a/68351657.jpg",
+     "width": 1080,
+     "height": 1441
+    },
+    {
+     "local": "12769240_2_68c068351658.jpg",
+     "src": "https://i.taplink.st/p/6/8/c/0/68351658.jpg",
+     "width": 1080,
+     "height": 1441
+    },
+    {
+     "local": "12769240_3_762b68351660.jpg",
+     "src": "https://i.taplink.st/p/7/6/2/b/68351660.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [
+    {
+     "id": "1439790",
+     "title": "Аквабокс и переноска",
+     "price": 0
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12573133,
+   "title": "Шар латекс металлик \"Жемчужный\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Жемчужный» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573133_0_0a0366855291.jpg",
+     "src": "https://i.taplink.st/p/0/a/0/3/66855291.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573131,
+   "title": "Шар латекс металлик \"Фуксия\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Фуксия» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573131_0_d1e266855294.jpg",
+     "src": "https://i.taplink.st/p/d/1/e/2/66855294.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573130,
+   "title": "Шар латекс металлик \"Серебро\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Серебро» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573130_0_029566855295.jpg",
+     "src": "https://i.taplink.st/p/0/2/9/5/66855295.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573129,
+   "title": "Шар латекс металлик \"Фиолетовый\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Фиолетовый» металлик\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573129_0_62d666855303.jpg",
+     "src": "https://i.taplink.st/p/6/2/d/6/66855303.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573127,
+   "title": "Шар латекс металлик \"Розовое золото\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Розовое золото» металлик \n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573127_0_7d9066855307.jpg",
+     "src": "https://i.taplink.st/p/7/d/9/0/66855307.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573122,
+   "title": "Шар латекс металлик \"Зеленый\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Зеленый» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573122_0_e77a66855309.jpg",
+     "src": "https://i.taplink.st/p/e/7/7/a/66855309.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573125,
+   "title": "Шар латекс металлик \"Оранжевый\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Оранжевый» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573125_0_ec4666855311.jpg",
+     "src": "https://i.taplink.st/p/e/c/4/6/66855311.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573120,
+   "title": "Шар латекс металлик \"Салатовый\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Салатовый» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573120_0_f15866855315.jpg",
+     "src": "https://i.taplink.st/p/f/1/5/8/66855315.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573115,
+   "title": "Шар латекс металлик \"Красный\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Красный» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573115_0_731166855316.jpg",
+     "src": "https://i.taplink.st/p/7/3/1/1/66855316.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573112,
+   "title": "Шар латекс металлик \"Горчичный\"",
+   "price": 200,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок «Горчичный» металлик\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573112_0_7df266855319.jpg",
+     "src": "https://i.taplink.st/p/7/d/f/2/66855319.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573039,
+   "title": "Шар латекс \"Cornflower Blue\"",
+   "price": 170,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок \"Cornflower Blue\"\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573039_0_381966855533.jpg",
+     "src": "https://i.taplink.st/p/3/8/1/9/66855533.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12573037,
+   "title": "Шар латекс \"Peach Cream\"",
+   "price": 170,
+   "price_compare": null,
+   "description": "Шар латексный с гелием оттенок \"Peach Cream\"\n\nРазмер: 30 см",
+   "category": "Шары гелиевые",
+   "category_key": "1969af",
+   "collections": [
+    {
+     "key": "1969af",
+     "title": "Шары гелиевые"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12573037_0_edb866855532.jpg",
+     "src": "https://i.taplink.st/p/e/d/b/8/66855532.jpg",
+     "width": 1080,
+     "height": 1080
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 13086841,
+   "title": "Букет «Вегги»",
+   "price": 2850,
+   "price_compare": null,
+   "description": "Стильный очаровательный букет с розой Вегги, кустовой пионовидной розой и герберой  \n\nШирина ~ 35 см\nВысота ~ 45 см",
+   "category": "Букеты и композиции",
+   "category_key": "1969b3",
+   "collections": [
+    {
+     "key": "1969b3",
+     "title": "Букеты и композиции"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "13086841_0_085570630946.jpg",
+     "src": "https://i.taplink.st/p/0/8/5/5/70630946.jpg",
+     "width": 1080,
+     "height": 1411
+    }
+   ],
+   "options": [
+    {
+     "id": "1470252",
+     "title": "Аквабокс и переноска",
+     "price": 500
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": 12685653,
+   "title": "Ваза стекло прямая S #6",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из черного стекла матовая\n\nШирина 10 см\nШирина горла 7 см\nВысота 18.5 см\n",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12685653_0_c1fc67735875.jpg",
+     "src": "https://i.taplink.st/p/c/1/f/c/67735875.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12685650,
+   "title": "Ваза стекло прямая S #4",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из темного стекла глянцевая\n\nШирина 10 см\nШирина горла 7 см\nВысота 18.5 см\n",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12685650_0_bb7767735865.jpg",
+     "src": "https://i.taplink.st/p/b/b/7/7/67735865.jpg",
+     "width": 1080,
+     "height": 1441
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12685647,
+   "title": "Ваза стекло прямая S #3",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из цветного стекла глянцевая\n\nШирина 10 см\nШирина горла 7 см\nВысота 18.5 см\n",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12685647_0_4ae567735857.jpg",
+     "src": "https://i.taplink.st/p/4/a/e/5/67735857.jpg",
+     "width": 1080,
+     "height": 1441
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12685644,
+   "title": "Ваза стекло прямая S #1",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из цветного стекла глянцевая\n\nШирина 10 см\nШирина горла 7 см\nВысота 18.5 см\n",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12685644_0_a71567735843.jpg",
+     "src": "https://i.taplink.st/p/a/7/1/5/67735843.jpg",
+     "width": 1080,
+     "height": 1441
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12685635,
+   "title": "Ваза стекло круглая #5",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из черного стекла глянцевая\n\nШирина 19 см\nШирина горла 7,5 см\nВысота 20 см\n",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12685635_0_859c67735730.jpg",
+     "src": "https://i.taplink.st/p/8/5/9/c/67735730.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12685630,
+   "title": "Ваза стекло круглая #2",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из черного стекла глянцевая\n\nШирина 14 см\nШирина горла 9 см\nВысота 20 см\n",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12685630_0_b3cc67735682.jpg",
+     "src": "https://i.taplink.st/p/b/3/c/c/67735682.jpg",
+     "width": 1080,
+     "height": 1441
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12592696,
+   "title": "Ваза стекло прямая L #2",
+   "price": 500,
+   "price_compare": null,
+   "description": "Ваза для цветов из темного стекла глянцевая\n\nШирина 13 см\nШирина горла 9 см\nВысота 24 см",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12592696_0_8cc167037615.jpg",
+     "src": "https://i.taplink.st/p/8/c/c/1/67037615.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12622301,
+   "title": "Ваза керамическая «Сумка»",
+   "price": 900,
+   "price_compare": null,
+   "description": "Интерьерная ваза для цветов и сухоцветов\n\nВысота: 17 см\nШирина: 10 см",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12622301_0_d09867261212.jpg",
+     "src": "https://i.taplink.st/p/d/0/9/8/67261212.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622301_1_582b67261214.jpg",
+     "src": "https://i.taplink.st/p/5/8/2/b/67261214.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12622226,
+   "title": "Кашпо «Силует» #2",
+   "price": 1200,
+   "price_compare": null,
+   "description": "Кашпо интерьерное  для горшечных цветов и сухоцветов \n\nШирина: 8 см\nВысота: 20 см",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12622226_0_f9ac67260695.jpg",
+     "src": "https://i.taplink.st/p/f/9/a/c/67260695.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622226_1_66c867260697.jpg",
+     "src": "https://i.taplink.st/p/6/6/c/8/67260697.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622226_2_b76467260698.jpg",
+     "src": "https://i.taplink.st/p/b/7/6/4/67260698.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622226_3_d61067260699.jpg",
+     "src": "https://i.taplink.st/p/d/6/1/0/67260699.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": [
+    {
+     "title": "Цвет",
+     "values": [
+      "Белый",
+      "Черный"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12622213,
+   "title": "Кашпо «Силует» #1",
+   "price": 800,
+   "price_compare": null,
+   "description": "Кашпо интерьерное для горшечных цветов и сухоцветов \n\nШирина: 8 см\nВысота: 11.5 см",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12622213_0_614e67260559.jpg",
+     "src": "https://i.taplink.st/p/6/1/4/e/67260559.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622213_1_191467260560.jpg",
+     "src": "https://i.taplink.st/p/1/9/1/4/67260560.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622213_2_916967260597.jpg",
+     "src": "https://i.taplink.st/p/9/1/6/9/67260597.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622213_3_0fc367260576.jpg",
+     "src": "https://i.taplink.st/p/0/f/c/3/67260576.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": [
+    {
+     "title": "Цвет",
+     "values": [
+      "Черный",
+      "Белый"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12622209,
+   "title": "Кашпо «Девушка с цветами»",
+   "price": 700,
+   "price_compare": null,
+   "description": "Кашпо интерьерное  для горшечных цветов и сухоцветов \n\nШирина: 6 см\nВысота: 14 см",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12622209_0_aade67260504.jpg",
+     "src": "https://i.taplink.st/p/a/a/d/e/67260504.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622209_1_323b67260505.jpg",
+     "src": "https://i.taplink.st/p/3/2/3/b/67260505.jpg",
+     "width": 1080,
+     "height": 1440
+    }
+   ],
+   "options": [],
+   "variants": []
+  },
+  {
+   "id": 12622188,
+   "title": "Свеча ароматическая mix",
+   "price": 650,
+   "price_compare": null,
+   "description": "Ароматическая интерьерная свеча цилиндрическая\n\nШирина: 7 см\nВысота: 12 см",
+   "category": "Вазы и декор",
+   "category_key": "196dcd",
+   "collections": [
+    {
+     "key": "196dcd",
+     "title": "Вазы и декор"
+    }
+   ],
+   "is_preorder": false,
+   "in_stock": true,
+   "images": [
+    {
+     "local": "12622188_0_3c0267260360.jpg",
+     "src": "https://i.taplink.st/p/3/c/0/2/67260360.jpg",
+     "width": 1080,
+     "height": 1440
+    },
+    {
+     "local": "12622188_1_8dc867260374.jpg",
+     "src": "https://i.taplink.st/p/8/d/c/8/67260374.jpg",
+     "width": 1080,
+     "height": 1920
+    },
+    {
+     "local": "12622188_2_ce2167260357.jpg",
+     "src": "https://i.taplink.st/p/c/e/2/1/67260357.jpg",
+     "width": 1080,
+     "height": 1920
+    },
+    {
+     "local": "12622188_3_28c367260358.jpg",
+     "src": "https://i.taplink.st/p/2/8/c/3/67260358.jpg",
+     "width": 1080,
+     "height": 1920
+    },
+    {
+     "local": "12622188_4_192567260376.jpg",
+     "src": "https://i.taplink.st/p/1/9/2/5/67260376.jpg",
+     "width": 1080,
+     "height": 1920
+    },
+    {
+     "local": "12622188_5_c86867260359.jpg",
+     "src": "https://i.taplink.st/p/c/8/6/8/67260359.jpg",
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "options": [],
+   "variants": [
+    {
+     "title": "Аромат",
+     "values": [
+      "яблоко + корица",
+      "ваниль",
+      "апельсин + имбирь",
+      "лемонграсс",
+      "морская свежесть"
+     ]
+    }
+   ]
+  }
+ ]
+}

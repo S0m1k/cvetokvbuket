@@ -6,13 +6,17 @@ from sqlalchemy import select
 from app.database import get_db
 from app.models import Order
 from app.schemas import OrderCreate, OrderResponse
+from app.config import settings
+from app.services import local_catalog
 from app.services.posiflora import get_recipe_variant_prices
 from app.services.deal_sources import SOURCE_SITE, get_or_create_deal_source
 
 router = APIRouter(prefix="/orders", tags=["orders"])
 
+_LOCAL = settings.catalog_source == "local"
 
-async def _price_items_server_side(items: list) -> tuple[list[dict], int]:
+
+async def _price_items_server_side(items: list, db: AsyncSession) -> tuple[list[dict], int]:
     """Recompute every line price + the order total from Posiflora.
 
     The client-supplied `price`/`total_amount` are advisory only and are
@@ -27,9 +31,16 @@ async def _price_items_server_side(items: list) -> tuple[list[dict], int]:
     for item in items:
         if item.recipe_id not in price_cache:
             try:
-                price_cache[item.recipe_id] = await get_recipe_variant_prices(
-                    item.recipe_id
-                )
+                if _LOCAL:
+                    price_cache[item.recipe_id] = (
+                        await local_catalog.get_recipe_variant_prices(
+                            db, item.recipe_id
+                        )
+                    )
+                else:
+                    price_cache[item.recipe_id] = await get_recipe_variant_prices(
+                        item.recipe_id
+                    )
             except Exception as e:
                 raise HTTPException(
                     status_code=502,
@@ -45,6 +56,13 @@ async def _price_items_server_side(items: list) -> tuple[list[dict], int]:
             )
 
         unit_price = info["prices"][swv_id]
+        if unit_price <= 0:
+            # Позиции «цена по запросу» (индивидуальный букет) не оформляются
+            # через корзину — только через мессенджеры.
+            raise HTTPException(
+                status_code=422,
+                detail=f"Recipe {item.recipe_id} is price-on-request and cannot be ordered online",
+            )
         qty = max(1, int(item.qty))
         if item.price != unit_price:
             print(
@@ -82,7 +100,7 @@ async def create_order(payload: OrderCreate, db: AsyncSession = Depends(get_db))
 
     # 1. Recompute prices server-side from Posiflora (never trust the client).
     #    Fails closed (502/422) if any line price can't be verified.
-    items_payload, server_total = await _price_items_server_side(payload.items)
+    items_payload, server_total = await _price_items_server_side(payload.items, db)
 
     # 2. Persist a PENDING order only. The Posiflora order is NOT created here —
     #    it is built lazily in the payment webhook once payment is CONFIRMED, so

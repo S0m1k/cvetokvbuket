@@ -7,9 +7,12 @@ from app.schemas import PaymentInitRequest, PaymentInitResponse
 import json
 from app.services.tbank import init_payment, verify_notification
 from app.services.posiflora import record_payment, create_order as posiflora_create_order
+from app.services.local_catalog import fulfill_paid_order
 from app.config import settings
 
 router = APIRouter(prefix="/payments", tags=["payments"])
+
+_LOCAL = settings.catalog_source == "local"
 
 
 @router.post("/init", response_model=PaymentInitResponse)
@@ -29,7 +32,7 @@ async def init_payment_route(
         tbank_resp = await init_payment(
             order_id=order.id,
             amount_rubles=order.total_amount,
-            description=f"Заказ Floree #{order.posiflora_doc_no or order.id[:8]}",
+            description=f"Заказ {settings.shop_title} #{order.posiflora_doc_no or order.id[:8]}",
             customer_name=order.customer_name,
             customer_phone=order.phone,
             success_url=success_url,
@@ -114,26 +117,38 @@ async def tbank_webhook(request: Request, db: AsyncSession = Depends(get_db)):
             await db.commit()
             return Response(content="OK")
 
-        # Now that payment is confirmed, create the order in Posiflora (only
-        # once) from the stashed payload, then record the payment against it.
+        # Payment confirmed — fulfill the order exactly once.
         order.payment_status = "paid"
-        if order.posiflora_id is None and order.order_payload:
+        if _LOCAL:
+            # Самодостаточная инсталляция: CRM-заказ собирается в этой же БД
+            # (букеты, состав, клиент, номер, история статусов). Ошибка
+            # исполнения не роняет вебхук — оплата уже зафиксирована, заказ
+            # доисполняется вручную из админки.
             try:
-                args = json.loads(order.order_payload)
-                pf_resp = await posiflora_create_order(**args)
-                order.posiflora_id = pf_resp["data"]["id"]
-                order.posiflora_doc_no = (
-                    pf_resp["data"]["attributes"].get("docNo") or order.posiflora_doc_no
-                )
+                await fulfill_paid_order(db, order)
             except Exception as e:
-                # Keep the order paid; leave posiflora_id empty for later retry.
-                print(f"[Posiflora] Deferred order creation failed: {e}")
+                print(f"[Fulfill] Local order fulfillment failed: {e}")
+        else:
+            # floree.ru: заказ создаётся в вендорской Посифлоре из stashed
+            # payload, платёж записывается следом.
+            if order.posiflora_id is None and order.order_payload:
+                try:
+                    args = json.loads(order.order_payload)
+                    pf_resp = await posiflora_create_order(**args)
+                    order.posiflora_id = pf_resp["data"]["id"]
+                    order.posiflora_doc_no = (
+                        pf_resp["data"]["attributes"].get("docNo")
+                        or order.posiflora_doc_no
+                    )
+                except Exception as e:
+                    # Keep the order paid; leave posiflora_id empty for later retry.
+                    print(f"[Posiflora] Deferred order creation failed: {e}")
 
-        if order.posiflora_id:
-            try:
-                await record_payment(order.posiflora_id, amount_rubles)
-            except Exception as e:
-                print(f"[Posiflora] Record payment failed: {e}")
+            if order.posiflora_id:
+                try:
+                    await record_payment(order.posiflora_id, amount_rubles)
+                except Exception as e:
+                    print(f"[Posiflora] Record payment failed: {e}")
 
     await db.commit()
     return Response(content="OK")
