@@ -9,7 +9,7 @@ const PHONE_DIGITS_RE = /^\d{4,15}$/;
 
 // «Онлайн-витрина» settings form (admin-map §2.3.2): shop title, contact
 // info, socials, the «Витрина включена» switch and an announcement banner
-// for our public storefront (floree.ru). Сохранить / Отмена.
+// for our public storefront. Сохранить / Отмена.
 export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAttributes | null }) {
   const router = useRouter();
   const [shopTitle, setShopTitle] = useState(initial?.shopTitle || '');
@@ -149,7 +149,7 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
     <form onSubmit={handleSubmit} className="admin-panel admin-dict-form admin-personal-data-form">
       <p className="admin-panel__title">Настройки витрины</p>
       <p className="admin-form-note">
-        Применяется при следующем деплое витрины — сами страницы floree.ru пока не читают эти настройки автоматически.
+        Контакты и объявление пока справочные: публичные страницы сайта берут их из своей конфигурации. Реквизиты оплаты ниже применяются сразу.
       </p>
 
       <div className="admin-field">
@@ -174,7 +174,7 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
           id="shop-email"
           type="email"
           value={emailOrders}
-          placeholder="orders@floree.ru"
+          placeholder="orders@example.ru"
           onChange={(e) => setEmailOrders(e.target.value)}
         />
         {emailError && <span className="admin-field-error">{emailError}</span>}

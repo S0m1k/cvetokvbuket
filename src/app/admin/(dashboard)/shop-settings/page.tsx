@@ -2,12 +2,13 @@ import BouquetsNav from '@/components/admin/BouquetsNav';
 import ShopSettingsForm from '@/components/admin/ShopSettingsForm';
 import ShopPublicationTable from '@/components/admin/ShopPublicationTable';
 import { getShopSettings, getShopSummary, getShopPublicationSpecs } from '@/lib/adminShop';
+import { SITE } from '@/lib/site';
 
 export const metadata = { title: 'Онлайн-витрина' };
 
 // «Онлайн-витрина» (admin-map §2.3.2). In Posiflora this is a paid upsell
 // landing page; here it manages real settings + a publication summary for
-// our own public storefront (floree.ru — this repo's public pages).
+// our own public storefront (публичные страницы этого же приложения).
 export default async function ShopSettingsPage() {
   const [settings, summary, publication] = await Promise.all([
     getShopSettings(),
@@ -26,8 +27,8 @@ export default async function ShopSettingsPage() {
         <span className={`admin-staff-status ${isEnabled ? 'admin-staff-status--active' : 'admin-staff-status--inactive'}`}>
           {isEnabled ? 'Витрина работает' : 'Витрина выключена'}
         </span>
-        <a href="https://floree.ru" target="_blank" rel="noopener noreferrer" className="admin-shop-header__link">
-          floree.ru
+        <a href={SITE.url} target="_blank" rel="noopener noreferrer" className="admin-shop-header__link">
+          {SITE.url.replace(/^https?:\/\//, '')}
           <span className="material-symbols-outlined">open_in_new</span>
         </a>
       </div>
