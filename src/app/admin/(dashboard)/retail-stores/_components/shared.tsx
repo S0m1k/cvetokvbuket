@@ -30,7 +30,7 @@ export function DashboardHeader({
     <>
       <div className="admin-dash-topbar">
         <div className="admin-dash-topbar__left">
-          <h1 className="admin-title" style={{ margin: 0 }}>Floree</h1>
+          <h1 className="admin-title" style={{ margin: 0 }}>Цветок в букет</h1>
           {/* Касса — оперативный остаток кассы не отслеживается ни в одной
               таблице, честно показываем 0 (см. финальный отчёт). */}
           <span className="admin-dash-topbar__till">В кассе <strong>0 ₽</strong></span>

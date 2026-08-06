@@ -157,8 +157,8 @@ export default function AdminSidebar() {
       >
         <div className="admin-sidebar__top">
           <Link href="/admin/retail-stores" className="admin-sidebar__logo">
-            <span className="admin-sidebar__logo-mark">F</span>
-            {expanded && <span className="admin-sidebar__logo-text">Floree</span>}
+            <span className="admin-sidebar__logo-mark">Ц</span>
+            {expanded && <span className="admin-sidebar__logo-text">Цветок в букет</span>}
           </Link>
           {expanded && (
             <button
