@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Цветок в букет — панель управления',
+  title: 'Панель управления',
   robots: { index: false, follow: false },
 };
 
