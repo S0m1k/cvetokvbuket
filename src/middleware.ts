@@ -61,6 +61,15 @@ function redirectToLogin(request: NextRequest): NextResponse {
   const url = request.nextUrl.clone();
   url.pathname = LOGIN_PATH;
   url.search = '';
+  // За реверс-прокси request.nextUrl указывает на внутренний адрес
+  // (localhost:3000) — редирект уводил бы браузер с сайта. Восстанавливаем
+  // внешний origin из заголовков запроса.
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
+  if (host) {
+    const proto = request.headers.get('x-forwarded-proto');
+    if (proto) url.protocol = `${proto}:`;
+    url.host = host;
+  }
   const response = NextResponse.redirect(url);
   response.cookies.delete(ADMIN_ACCESS_COOKIE);
   response.cookies.delete(ADMIN_REFRESH_COOKIE);
