@@ -1,5 +1,30 @@
 # Клиент «Цветок в букет» — инсталляция и деплой
 
+## Боевой стенд (развёрнут 2026-08-06)
+
+| | |
+|---|---|
+| Домен | https://cvetokvbuket.webtm.ru (TLS от Caddy, авто-продление) |
+| VPS | 80.90.188.120, Ubuntu 24.04, 2 vCPU / 4 ГБ / 48 ГБ |
+| Код | `/var/www/cvetok` ← github.com/S0m1k/cvetokvbuket, ветка `main` |
+| Процессы | pm2: `cvetok-api` (uvicorn :8000), `cvetok-front` (next :3000, только 127.0.0.1); автозапуск через `pm2-root.service` |
+| БД | PostgreSQL 16, база/пользователь `cvetok` (пароль только в `backend/.env`, chmod 600) |
+| Доступ в админку | `/root/cvetok-admin.txt` на сервере (chmod 600) |
+| SSH | ключ `~/.ssh/cvetok_vps` на машине разработчика |
+
+Обновление после пуша в GitHub:
+
+```bash
+cd /var/www/cvetok && git pull \
+  && backend/venv/bin/pip install -q -r backend/requirements.txt \
+  && (cd backend && venv/bin/python -m alembic upgrade head) \
+  && npm ci && npm run build \
+  && pm2 restart cvetok-api cvetok-front
+```
+
+Важно про pm2: uvicorn запускается с `--interpreter none`, иначе pm2 пытается
+выполнить его как Node-скрипт и процесс уходит в рестарт-луп.
+
 Первая клиентская инсталляция floree CRM: **независимая копия бэка** (полный
 клон Posiflora-CRM: каталог, заказы, клиенты, POS, аналитика, админка) +
 **витрина** под брендом клиента. Вендорская Посифлора не используется вообще —
