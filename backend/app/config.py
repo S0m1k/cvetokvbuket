@@ -8,6 +8,10 @@ class Settings(BaseSettings):
     #   posiflora — проксирование вендорской Посифлоры (floree.ru, пока
     #               Фаза 6 не завершена)
     catalog_source: str = "local"
+    # Файл доверенных CA для исходящих HTTPS-запросов (Т-Банк перешёл на
+    # сертификаты Минцифры, которых нет в бандле certifi). Пусто = бандл
+    # httpx по умолчанию. См. app/services/http_ssl.py.
+    ca_bundle: str | None = None
     # Название магазина в назначении платежа ТБанк («Заказ <shop_title> #…»).
     shop_title: str = "Floree"
     posiflora_base_url: str = ""

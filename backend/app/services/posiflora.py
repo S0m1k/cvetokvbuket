@@ -3,6 +3,7 @@ import httpx
 import time
 import uuid
 from app.config import settings
+from app.services.http_ssl import verify_option
 
 _token_cache: dict = {"access_token": None, "expires_at": 0}
 
@@ -26,6 +27,7 @@ async def _get_client() -> httpx.AsyncClient:
     async with _client_lock:
         if _client is None or _client.is_closed:
             _client = httpx.AsyncClient(
+                verify=verify_option(),
                 timeout=httpx.Timeout(60.0, connect=30.0),
                 limits=httpx.Limits(max_keepalive_connections=4, max_connections=8),
             )

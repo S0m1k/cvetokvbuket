@@ -19,6 +19,7 @@ from decimal import Decimal
 import httpx
 
 from app.config import settings
+from app.services.http_ssl import verify_option
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +117,7 @@ def build_receipt_body(
 async def process_receipt(body: dict, creds=None) -> str:
     """Создать операцию чека, вернуть operationId. Исключения — наверх:
     вызывающий код переводит чек в failed, продажа не блокируется."""
-    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS) as client:
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS, verify=verify_option()) as client:
         resp = await client.post(
             f"{settings.aqsi_api_url}/v4/Receipts/process",
             json=body,
@@ -132,7 +133,7 @@ async def process_receipt(body: dict, creds=None) -> str:
 
 async def get_operation(operation_id: str, creds=None) -> dict:
     """Статус асинхронной операции устройства (GET /v4/Operations/{id})."""
-    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS) as client:
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS, verify=verify_option()) as client:
         resp = await client.get(
             f"{settings.aqsi_api_url}/v4/Operations/{operation_id}",
             headers=_headers(creds),

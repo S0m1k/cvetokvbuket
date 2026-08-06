@@ -133,6 +133,51 @@ API-ключ/ID кассы aQsi задаёт сам владелец. Значе
 платёжный запрос), секреты API наружу не отдаёт (только флаг «сохранён»).
 Пусто в БД = фолбэк на `.env` (`services/credentials.py`).
 
+## Сертификаты Минцифры (обязательно для Т-Банка)
+
+T-API отдаёт цепочку Russian Trusted Root/Sub CA — их нет ни в системном
+хранилище Ubuntu, ни в бандле certifi, который httpx использует по умолчанию.
+Без настройки любой платёж падает с
+`[SSL: CERTIFICATE_VERIFY_FAILED] self-signed certificate in certificate chain`.
+
+Переменные окружения (`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`) на httpx **не
+действуют** — путь передаётся клиенту явно через настройку `CA_BUNDLE`
+(`app/services/http_ssl.py`).
+
+Как это собрано на сервере:
+
+```bash
+mkdir -p /etc/ssl/russian-trusted && cd /etc/ssl/russian-trusted
+curl -sS -o root.cer https://gu-st.ru/content/Other/doc/russian_trusted_root_ca.cer
+curl -sS -o sub.cer  https://gu-st.ru/content/Other/doc/russian_trusted_sub_ca.cer
+# .cer бывают в DER — конвертировать, если openssl не читает как PEM
+for f in root sub; do
+  openssl x509 -in $f.cer -noout -text >/dev/null 2>&1 \
+    && cp $f.cer $f.pem || openssl x509 -inform DER -in $f.cer -out $f.pem
+done
+/etc/ssl/russian-trusted/rebuild.sh   # склейка бандла, см. ниже
+```
+
+`rebuild.sh` собирает `ca-bundle.pem` = системные публичные CA + два
+сертификата Минцифры. **Склеивать только с переводом строки между файлами**
+(`for f in ...; do cat "$f"; echo; done`): у скачанных `.cer` нет `\n` в
+конце, при простом `cat` первый `BEGIN CERTIFICATE` слипается с предыдущим
+`END CERTIFICATE`, и весь бандл становится нечитаемым (`curl: (77) error
+setting certificate file`).
+
+В `backend/.env`: `CA_BUNDLE=/etc/ssl/russian-trusted/ca-bundle.pem`.
+
+Проверка:
+
+```bash
+echo | openssl s_client -connect securepay.tinkoff.ru:443 \
+  -servername securepay.tinkoff.ru -CAfile /etc/ssl/russian-trusted/ca-bundle.pem \
+  2>/dev/null | grep "Verify return code"     # ожидается 0 (ok)
+```
+
+Бандл нужно пересобрать (`rebuild.sh`) после обновления пакета
+`ca-certificates` — иначе список публичных CA в нём устареет.
+
 ## Т-Банк
 
 1. В ЛК Интернет-эквайринга клиента создать терминал, взять TerminalKey/Password.
