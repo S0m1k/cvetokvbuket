@@ -9,7 +9,7 @@
 | Код | `/var/www/cvetok` ← github.com/S0m1k/cvetokvbuket, ветка `main` |
 | Процессы | pm2: `cvetok-api` (uvicorn :8000), `cvetok-front` (next :3000, только 127.0.0.1); автозапуск через `pm2-root.service` |
 | БД | PostgreSQL 16, база/пользователь `cvetok` (пароль только в `backend/.env`, chmod 600) |
-| Доступ в админку | `/root/cvetok-admin.txt` на сервере (chmod 600) |
+| Админка | https://cvetokvbuket.webtm.ru/admin (логин/пароль — `/root/cvetok-admin.txt` на сервере, chmod 600) |
 | SSH | ключ `~/.ssh/cvetok_vps` на машине разработчика |
 
 Обновление после пуша в GitHub:
@@ -88,6 +88,9 @@ Caddyfile (`/etc/caddy/Caddyfile`):
 
 ```
 ДОМЕН {
+    handle /api/admin/* {
+        reverse_proxy 127.0.0.1:3000
+    }
     handle /api/* {
         reverse_proxy 127.0.0.1:8000
     }
@@ -97,10 +100,16 @@ Caddyfile (`/etc/caddy/Caddyfile`):
 }
 ```
 
-`/api` НЕ срезается: бэкенд сам живёт под префиксом `/api`
-(`/api/recipes`, `/api/orders`, `/api/v1/...`). Фронт зовёт
-`${NEXT_PUBLIC_API_URL}/api/...`, поэтому `NEXT_PUBLIC_API_URL` — **голый
-origin без /api**.
+Два подводных камня в этом конфиге:
+
+1. **`/api/admin/*` обязан идти в Next, а не в бэкенд.** Форма входа в админку
+   постит на `/api/admin/session` — это роут Next.js (`src/app/api/admin/session/`),
+   он обменивает логин/пароль на httpOnly-куки. Если отдать его FastAPI, вход
+   молча ломается с 404 (`Server: uvicorn` в ответе — верный признак).
+2. **`/api` НЕ срезается**: бэкенд сам живёт под префиксом `/api`
+   (`/api/recipes`, `/api/orders`, `/api/v1/...`). Фронт зовёт
+   `${NEXT_PUBLIC_API_URL}/api/...`, поэтому `NEXT_PUBLIC_API_URL` — **голый
+   origin без /api**.
 
 ## Backend .env
 
