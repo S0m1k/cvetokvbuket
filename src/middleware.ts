@@ -68,6 +68,9 @@ function redirectToLogin(request: NextRequest): NextResponse {
   if (host) {
     const proto = request.headers.get('x-forwarded-proto');
     if (proto) url.protocol = `${proto}:`;
+    // Сначала обнулить порт: присваивание host без порта НЕ сбрасывает
+    // прежний (WHATWG URL) — иначе наружу утекает :3000.
+    url.port = '';
     url.host = host;
   }
   const response = NextResponse.redirect(url);
