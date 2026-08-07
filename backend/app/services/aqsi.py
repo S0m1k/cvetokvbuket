@@ -65,6 +65,55 @@ def _qty_str(quantity) -> str:
     return format(Decimal(str(quantity)).normalize(), "f")
 
 
+# СНО (тег 1055) — битовая маска ФФД. Касса регистрируется в ФНС на
+# конкретный режим, и чек с чужим значением она отвергает надписью на бумаге
+# «Указана недопустимая СНО».
+TAX_SYSTEM_TITLES = {
+    1: "ОСН",
+    2: "УСН доход",
+    4: "УСН доход-расход",
+    8: "ЕНВД",
+    16: "ЕСХН",
+    32: "ПСН (патент)",
+}
+
+
+async def fetch_device_tax_system(creds=None) -> int | None:
+    """Режим налогообложения, на который зарегистрирована касса.
+
+    Источник истины — сама касса (`deviceSetting.receiptTaxSystem`), а не
+    наш конфиг: угадывать СНО руками означает ловить отказ уже на бумажном
+    чеке у покупателя. Возвращает None, если aQsi недоступна.
+    """
+    try:
+        async with httpx.AsyncClient(
+            timeout=REQUEST_TIMEOUT_SECONDS, verify=verify_option()
+        ) as client:
+            devices = await client.get(
+                f"{settings.aqsi_api_url}/v4/Devices", headers=_headers(creds)
+            )
+            device_id = _device_id(creds)
+            row = next(
+                (
+                    d
+                    for d in (devices.json() or {}).get("rows", [])
+                    if str(d.get("id")) == str(device_id)
+                ),
+                None,
+            )
+            setting_id = ((row or {}).get("deviceSetting") or {}).get("id")
+            if not setting_id:
+                return None
+            resp = await client.get(
+                f"{settings.aqsi_api_url}/v4/DeviceSettings/{setting_id}",
+                headers=_headers(creds),
+            )
+        return (resp.json() or {}).get("receiptTaxSystem")
+    except Exception as exc:  # диагностика не должна ронять продажу
+        logger.warning("aQsi: не удалось прочитать СНО кассы: %s", exc)
+        return None
+
+
 def build_receipt_body(
     *,
     items: list[dict],
