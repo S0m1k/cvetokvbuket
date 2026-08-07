@@ -76,7 +76,8 @@ async def create_order(body: dict, creds=None) -> None:
             json=body,
             headers=_headers(creds),
         )
-    if resp.status_code != 200:
+    # Живая касса отвечает 201 Created (спека обещает 200) с guid заказа.
+    if resp.status_code not in (200, 201):
         raise RuntimeError(f"aQsi {resp.status_code}: {resp.text[:300]}")
 
 
