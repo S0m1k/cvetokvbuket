@@ -7,6 +7,17 @@ import { ShopSettingsAttributes } from '@/lib/adminShop';
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PHONE_DIGITS_RE = /^\d{4,15}$/;
 
+// Первый не-ASCII символ среди платёжных реквизитов, если он есть.
+function findNonAscii(
+  fields: Array<[string, string]>
+): { field: string; char: string } | null {
+  for (const [field, value] of fields) {
+    const match = value.trim().match(/[^\x00-\x7F]/);
+    if (match) return { field, char: match[0] };
+  }
+  return null;
+}
+
 // «Онлайн-витрина» settings form (admin-map §2.3.2): shop title, contact
 // info, socials, the «Витрина включена» switch and an announcement banner
 // for our public storefront. Сохранить / Отмена.
@@ -82,6 +93,21 @@ export default function ShopSettingsForm({ initial }: { initial: ShopSettingsAtt
     const trimmedDeviceId = aqsiDeviceId.trim();
     if (trimmedDeviceId && !/^\d+$/.test(trimmedDeviceId)) {
       setDeviceIdError('ID кассы — только цифры');
+      return;
+    }
+
+    // Невидимый символ из буфера обмена (кириллическая «с», «×») ломает
+    // заголовок запроса к aQsi уже в момент продажи — ловим на вводе.
+    const nonAscii = findNonAscii([
+      ['TerminalKey', tbankTerminalKey],
+      ['пароль терминала', tbankSecretKey],
+      ['API-ключ aQsi', aqsiApiKey],
+    ]);
+    if (nonAscii) {
+      setError(
+        `${nonAscii.field}: недопустимый символ «${nonAscii.char}». ` +
+          'Реквизиты состоят только из латиницы и цифр — похоже, при копировании захватился лишний символ.'
+      );
       return;
     }
 

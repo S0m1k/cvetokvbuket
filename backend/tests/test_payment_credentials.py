@@ -65,6 +65,36 @@ async def test_put_and_mask_payment_credentials(client, worker_token):
 
 
 @pytest.mark.asyncio
+async def test_non_ascii_credential_rejected_on_save(client, worker_token):
+    """Ключ с невидимым символом из буфера обмена должен отсекаться сразу,
+    а не падать кодеком при первой же продаже."""
+    resp = await client.put(
+        "/api/v1/shop-settings",
+        json=_payload({"aqsiApiKey": "IvpM×abc"}),
+        headers=_auth(worker_token),
+    )
+    assert resp.status_code == 400
+    assert "×" in resp.json()["detail"]
+
+    # Кириллическая «с» вместо латинской — визуально неотличима.
+    resp = await client.put(
+        "/api/v1/shop-settings",
+        json=_payload({"tbankTerminalKey": "1700000000сDEMO"}),
+        headers=_auth(worker_token),
+    )
+    assert resp.status_code == 400
+
+    # Нормальный ASCII-ключ сохраняется.
+    resp = await client.put(
+        "/api/v1/shop-settings",
+        json=_payload({"aqsiApiKey": "IvpMabc123"}),
+        headers=_auth(worker_token),
+    )
+    assert resp.status_code == 200
+    assert resp.json()["data"]["attributes"]["aqsiApiKeySet"] is True
+
+
+@pytest.mark.asyncio
 async def test_aqsi_device_id_must_be_number(client, worker_token):
     resp = await client.put(
         "/api/v1/shop-settings",

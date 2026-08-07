@@ -47,6 +47,28 @@ def _utcnow_naive() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+def _credential(attrs: dict, key: str) -> str | None:
+    """Нормализовать платёжный реквизит: обрезать пробелы, пустое → None.
+
+    Не-ASCII отсекается на сохранении: ключ aQsi уезжает в HTTP-заголовок,
+    который кодируется latin-1, и один невидимый символ из буфера обмена
+    (кириллическая «с», знак «×») роняет запрос кодеком уже в момент продажи —
+    с сообщением, по которому причину не найти.
+    """
+    value = (attrs.get(key) or "").strip()
+    if value and not value.isascii():
+        bad = next(ch for ch in value if not ch.isascii())
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"{key}: недопустимый символ «{bad}» (U+{ord(bad):04X}). "
+                "Реквизиты состоят только из латиницы и цифр — похоже, "
+                "при копировании захватился лишний символ."
+            ),
+        )
+    return value or None
+
+
 async def _get_or_create_settings(db: AsyncSession) -> ShopSettings:
     row = (
         await db.execute(
@@ -106,11 +128,11 @@ async def update_shop_settings(request: Request, db: AsyncSession = Depends(get_
     # ключ отсутствует в attrs = не менять; пустая строка = очистить
     # (вернуться к значению из .env); непустая = сохранить новое.
     if "tbankTerminalKey" in attrs:
-        row.tbank_terminal_key = (attrs.get("tbankTerminalKey") or "").strip() or None
+        row.tbank_terminal_key = _credential(attrs, "tbankTerminalKey")
     if "tbankSecretKey" in attrs:
-        row.tbank_secret_key = (attrs.get("tbankSecretKey") or "").strip() or None
+        row.tbank_secret_key = _credential(attrs, "tbankSecretKey")
     if "aqsiApiKey" in attrs:
-        row.aqsi_api_key = (attrs.get("aqsiApiKey") or "").strip() or None
+        row.aqsi_api_key = _credential(attrs, "aqsiApiKey")
     if "aqsiDeviceId" in attrs:
         device = str(attrs.get("aqsiDeviceId") or "").strip()
         if device and not device.isdigit():
