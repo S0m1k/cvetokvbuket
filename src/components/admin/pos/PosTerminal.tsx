@@ -56,6 +56,8 @@ export interface PosContext {
   expectedOpeningCash: number;
   salesCount: number;
   salesTotal: number;
+  // Ключи aQsi настроены — карта принимается через отложенный заказ на кассе.
+  aqsiEnabled: boolean;
 }
 
 export interface CartLine {
@@ -103,6 +105,7 @@ export default function PosTerminal({ stores }: Props) {
         : null;
       setContext({
         shift,
+        aqsiEnabled: Boolean(json.meta?.aqsiEnabled),
         expectedCash: Number(json.meta?.expectedCash) || 0,
         expectedOpeningCash: Number(json.meta?.expectedOpeningCash) || 0,
         salesCount: Number(json.meta?.salesCount) || 0,
@@ -300,6 +303,7 @@ export default function PosTerminal({ stores }: Props) {
           storeId={storeId}
           cart={cart}
           total={total}
+          aqsiEnabled={Boolean(context?.aqsiEnabled)}
           onClose={() => setPayOpen(false)}
           onSold={onSold}
         />

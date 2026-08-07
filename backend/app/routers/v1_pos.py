@@ -31,6 +31,7 @@ from app.jsonapi import document
 from app.models import Order, OrderItem, OrderStatusHistory, Payment
 from app.serializers import order_resource, shift_resource
 from app.services import aqsi
+from app.services import aqsi_orders
 from app.services.credentials import get_payment_credentials
 from app.services.deal_sources import SOURCE_TERMINAL, get_or_create_deal_source
 from app.services.stock import apply_movement
@@ -169,9 +170,14 @@ async def pos_context(request: Request, db: AsyncSession = Depends(get_db)):
         raise HTTPException(status_code=400, detail="filter[store] is required")
 
     shift = await _open_shift(db, store_id)
+    # Флаг для планшета: карта через отложенный заказ на кассе доступна,
+    # только когда настроена связка с aQsi.
+    creds = await get_payment_credentials(db)
+    aqsi_enabled = aqsi.is_enabled(creds)
     if shift is None:
         meta = {
             "expectedOpeningCash": float(await _last_closing_cash(db, store_id)),
+            "aqsiEnabled": aqsi_enabled,
         }
         return document(None, meta=meta)
 
@@ -180,6 +186,7 @@ async def pos_context(request: Request, db: AsyncSession = Depends(get_db)):
         "expectedCash": float(await _expected_cash(db, shift)),
         "salesCount": sales_count,
         "salesTotal": float(sales_total),
+        "aqsiEnabled": aqsi_enabled,
     }
     return document(shift_resource(shift), meta=meta)
 
@@ -442,6 +449,20 @@ async def create_sale(
             status_code=400, detail=f"payment.method must be one of {POS_PAYMENT_METHODS}"
         )
 
+    # Карта через кассу: планшет создал отложенный заказ, касса приняла оплату
+    # и сама фискализировала. Слову клиента не верим — статус «Оплачен» и
+    # сумма заказа проверяются у aQsi ниже, уже после серверного пересчёта.
+    fiscalized_by_device = bool(payment_spec.get("fiscalizedByDevice"))
+    aqsi_order_id = payment_spec.get("aqsiOrderId")
+    if fiscalized_by_device and method != "card":
+        raise HTTPException(
+            status_code=400, detail="fiscalizedByDevice допустим только для карты"
+        )
+    if fiscalized_by_device and not aqsi_order_id:
+        raise HTTPException(
+            status_code=400, detail="fiscalizedByDevice требует aqsiOrderId"
+        )
+
     raw_items = body.get("items") or []
     if not isinstance(raw_items, list) or not raw_items:
         raise HTTPException(status_code=400, detail="items must be a non-empty list")
@@ -572,13 +593,58 @@ async def create_sale(
     for bouquet in sold_bouquets:
         bouquet.status = BOUQUET_SOLD_STATUS
 
+    if fiscalized_by_device:
+        # До записи продажи убеждаемся, что заказ на кассе реально оплачен и
+        # его сумма совпадает с серверной. Ошибка сети → 502: оплата уже
+        # принята кассой, планшет просто повторит запись продажи.
+        creds = await get_payment_credentials(db)
+        if not aqsi.is_enabled(creds):
+            raise HTTPException(status_code=409, detail="Фискализация aQsi не настроена")
+        try:
+            aqsi_payload = await aqsi_orders.get_order(str(aqsi_order_id), creds)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=502, detail=f"Не удалось проверить заказ на кассе: {exc}"
+            )
+        if aqsi_orders.order_state(aqsi_payload) != "paid":
+            raise HTTPException(
+                status_code=409,
+                detail=f"Заказ на кассе не оплачен (статус: {aqsi_payload.get('status')})",
+            )
+        device_total = sum(
+            float(pos.get("price") or 0) * float(pos.get("quantity") or 0)
+            for pos in ((aqsi_payload.get("content") or {}).get("positions") or [])
+        )
+        if abs(device_total - float(total)) > 0.01:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"Сумма заказа на кассе ({device_total:g} ₽) не совпадает "
+                    f"с суммой продажи ({float(total):g} ₽)"
+                ),
+            )
+
     db.add(OrderStatusHistory(order_id=order.id, status="new", worker_id=worker.id))
     db.add(OrderStatusHistory(order_id=order.id, status="completed", worker_id=worker.id))
     await db.commit()
 
-    # Фискализация после commit: недоступная касса не должна отменить продажу —
-    # упавший чек остаётся failed и добивается повтором из UI.
-    fiscal = await _fiscalize_sale(db, order, payment, worker)
+    if fiscalized_by_device:
+        # Чек уже пробит самой кассой при оплате заказа — свою фискализацию не
+        # запускаем, фиксируем след для аудита (в operation_id — id заказа).
+        fiscal = FiscalReceipt(
+            order_id=order.id,
+            payment_id=payment.id,
+            provider="aqsi-device",
+            operation_id=f"order:{aqsi_order_id}",
+            status="registered",
+        )
+        db.add(fiscal)
+        await db.commit()
+        await db.refresh(fiscal)
+    else:
+        # Фискализация после commit: недоступная касса не должна отменить
+        # продажу — упавший чек остаётся failed и добивается повтором из UI.
+        fiscal = await _fiscalize_sale(db, order, payment, worker)
 
     # Перечитываем заказ: server-side updated_at протух после UPDATE, а
     # коллекция payments была загружена в _recalc_total ещё до добавления
@@ -688,6 +754,140 @@ async def retry_fiscal_receipt(
 
 
 # ---------- сборка букета по рецепту («Собрать букет») ----------
+
+
+# ---------- оплата картой через кассу (отложенные заказы aQsi) ----------
+
+
+async def _price_cart_positions(
+    db: AsyncSession, raw_items: list, store_id: str
+) -> list[dict]:
+    """Серверные цены корзины планшета — те же правила, что в create_sale,
+    но без записи чего-либо: продажи ещё нет, заказ лишь уходит на кассу."""
+    if not isinstance(raw_items, list) or not raw_items:
+        raise HTTPException(status_code=400, detail="items must be a non-empty list")
+    positions: list[dict] = []
+    for raw in raw_items:
+        bouquet_id = (raw or {}).get("bouquetId")
+        inventory_item_id = (raw or {}).get("inventoryItemId")
+        if bouquet_id:
+            bouquet = (
+                await db.execute(select(Bouquet).where(Bouquet.id == bouquet_id))
+            ).scalar_one_or_none()
+            if bouquet is None:
+                raise HTTPException(status_code=400, detail="Букет не найден")
+            if bouquet.status in BOUQUET_UNSELLABLE_STATUSES:
+                raise HTTPException(
+                    status_code=409, detail=f"Букет «{bouquet.title}» уже недоступен"
+                )
+            positions.append(
+                {
+                    "title": f"Букет - {bouquet.title}",
+                    "unit_price": _dec(bouquet.sale_amount),
+                    "quantity": Decimal(1),
+                }
+            )
+        elif inventory_item_id:
+            item = (
+                await db.execute(select(Item).where(Item.id == inventory_item_id))
+            ).scalar_one_or_none()
+            if item is None:
+                raise HTTPException(status_code=400, detail="Товар не найден")
+            price = _retail_price(item)
+            if price is None:
+                raise HTTPException(
+                    status_code=400, detail=f"У товара «{item.title}» нет розничной цены"
+                )
+            qty = _dec((raw or {}).get("quantity") or 1)
+            if qty <= 0:
+                raise HTTPException(status_code=400, detail="Количество должно быть больше нуля")
+            positions.append({"title": item.title, "unit_price": price, "quantity": qty})
+        else:
+            raise HTTPException(
+                status_code=400, detail="Каждая позиция — bouquetId или inventoryItemId"
+            )
+    return positions
+
+
+@router.post("/aqsi-orders", status_code=201)
+async def create_aqsi_order(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    worker: Worker = Depends(get_current_worker),
+):
+    """Отправить корзину планшета отложенным заказом на кассу aQsi.
+
+    Продажа в CRM здесь НЕ создаётся — кассир примет карту на терминале,
+    планшет поллит GET и записывает продажу после статуса «Оплачен».
+    """
+    body = await request.json() or {}
+    store_id = body.get("storeId")
+    if not store_id:
+        raise HTTPException(status_code=400, detail="storeId is required")
+    if await _open_shift(db, store_id) is None:
+        raise HTTPException(status_code=409, detail="Нет открытой смены — откройте смену")
+
+    creds = await get_payment_credentials(db)
+    if not aqsi.is_enabled(creds):
+        raise HTTPException(
+            status_code=409, detail="Оплата через кассу не настроена (ключи aQsi)"
+        )
+
+    positions = await _price_cart_positions(db, body.get("items") or [], store_id)
+    total = sum((p["unit_price"] * p["quantity"] for p in positions), Decimal(0))
+    if total <= 0:
+        raise HTTPException(status_code=400, detail="Сумма продажи должна быть больше нуля")
+
+    order_id = str(uuid.uuid4())
+    # Короткий номер, по которому кассир найдёт заказ на экране кассы.
+    number = datetime.utcnow().strftime("%H%M%S")
+    aqsi_body = aqsi_orders.build_order_body(
+        order_id=order_id, number=number, items=positions, creds=creds
+    )
+    try:
+        await aqsi_orders.create_order(aqsi_body, creds)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502, detail=f"Касса не приняла заказ: {exc}"
+        )
+
+    return document(
+        {
+            "type": "aqsi-orders",
+            "id": order_id,
+            "attributes": {"number": number, "total": float(total), "state": "pending"},
+        }
+    )
+
+
+@router.get("/aqsi-orders/{order_id}")
+async def get_aqsi_order(order_id: str, db: AsyncSession = Depends(get_db)):
+    """Статус заказа на кассе для поллинга планшетом."""
+    creds = await get_payment_credentials(db)
+    try:
+        payload = await aqsi_orders.get_order(order_id, creds)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Касса недоступна: {exc}")
+    return document(
+        {
+            "type": "aqsi-orders",
+            "id": order_id,
+            "attributes": {
+                "state": aqsi_orders.order_state(payload),
+                "status": payload.get("status"),
+            },
+        }
+    )
+
+
+@router.delete("/aqsi-orders/{order_id}", status_code=204)
+async def cancel_aqsi_order(order_id: str, db: AsyncSession = Depends(get_db)):
+    """Снять неоплаченный заказ с кассы (покупатель передумал)."""
+    creds = await get_payment_credentials(db)
+    try:
+        await aqsi_orders.cancel_order(order_id, creds)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Не удалось снять заказ: {exc}")
 
 
 def _swv_price_for_store(swv: SpecificationWithVariants, store_id: str) -> int | None:
