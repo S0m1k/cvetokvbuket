@@ -1438,6 +1438,11 @@ img { display: block; max-width: 100%; }
 /* Упавший фискальный чек — баннер с кнопкой повтора */
 .pos__fiscal-failed { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: default; }
 .pos__fiscal-failed .admin-btn { flex-shrink: 0; }
+/* min-width: 0 обязателен: без него flex-элемент не сжимается ниже своего
+   содержимого, и длинный ответ кассы выдавливает кнопку «Повторить чек» за
+   край экрана (на планшете её не достать). */
+.pos__fiscal-failed__text { min-width: 0; overflow-wrap: anywhere; }
+.pos__fiscal-failed__detail { display: block; margin-top: 4px; font-size: 12px; opacity: 0.75; }
 .pos__empty { color: var(--admin-text-3); padding: 28px 12px; text-align: center; }
 .pos__search {
   width: 100%; padding: 12px 14px; border: 1px solid var(--admin-border);

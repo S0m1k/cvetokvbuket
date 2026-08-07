@@ -12,6 +12,30 @@ import PosMoreTab from './PosMoreTab';
 export const fmtMoney = (n: number) =>
   new Intl.NumberFormat('ru-RU').format(Math.round(n * 100) / 100) + ' ₽';
 
+// Ответ кассы («aQsi 401: {"message":"Unauthorized"…}») кассиру за прилавком
+// ничего не говорит. Переводим частые отказы в понятное действие, сырой текст
+// оставляем второй строкой — он нужен, когда придётся разбираться.
+export function fiscalFailureMessage(raw: string | null | undefined): {
+  text: string;
+  detail: string | null;
+} {
+  const e = (raw || '').trim();
+  if (!e) return { text: 'касса недоступна', detail: null };
+  if (/\b401\b|unauthorized/i.test(e)) {
+    return { text: 'касса не авторизована — проверьте API-ключ aQsi в настройках', detail: e };
+  }
+  if (/\b403\b|forbidden/i.test(e)) {
+    return { text: 'нет доступа к кассе — у ключа aQsi не хватает прав', detail: e };
+  }
+  if (/\b404\b/.test(e)) {
+    return { text: 'касса не найдена — проверьте ID кассы в настройках', detail: e };
+  }
+  if (/timeout|timed out|ConnectError|ReadTimeout/i.test(e)) {
+    return { text: 'касса не отвечает — проверьте связь и питание терминала', detail: e };
+  }
+  return { text: e, detail: null };
+}
+
 export interface PosProduct {
   id: string;
   title: string;
@@ -193,7 +217,14 @@ export default function PosTerminal({ stores }: Props) {
         )}
         {fiscalFailed && (
           <div className="pos__error pos__fiscal-failed">
-            <span>Чек НЕ пробит: {fiscalFailed.error || 'касса недоступна'}</span>
+            <span className="pos__fiscal-failed__text">
+              Чек НЕ пробит: {fiscalFailureMessage(fiscalFailed.error).text}
+              {fiscalFailureMessage(fiscalFailed.error).detail && (
+                <span className="pos__fiscal-failed__detail">
+                  {fiscalFailureMessage(fiscalFailed.error).detail}
+                </span>
+              )}
+            </span>
             <button type="button" className="admin-btn" onClick={retryFiscal} disabled={fiscalBusy}>
               {fiscalBusy ? 'Повтор…' : 'Повторить чек'}
             </button>
