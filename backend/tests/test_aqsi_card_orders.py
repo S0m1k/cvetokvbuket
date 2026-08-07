@@ -82,8 +82,11 @@ async def test_create_order_prices_server_side(
 
     positions = captured["content"]["positions"]
     assert {p["text"] for p in positions} == {"Букет - Букет", "Роза"}
-    assert all(p["editable"] is False for p in positions)
-    assert captured["isEditableByDevice"] is False
+    # Заказ намеренно редактируемый: isEditableByDevice=False блокировал на
+    # кассе и оплату (боевое наблюдение 2026-08-07). Защита сумм — серверная
+    # сверка перед записью продажи, а не запрет редактирования.
+    assert "isEditableByDevice" not in captured
+    assert all("editable" not in p for p in positions)
     assert captured["device"] == "42"
 
 

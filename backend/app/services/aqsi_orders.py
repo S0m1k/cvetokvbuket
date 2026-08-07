@@ -39,9 +39,11 @@ def build_order_body(
 ) -> dict:
     """Тело PostOrderV2. `items`: [{title, unit_price (руб), quantity}].
 
-    isEditableByDevice=False и editable=False на позициях: кассир не должен
-    менять состав/цены заказа, собранного планшетом, — иначе CRM запишет
-    продажу с одной суммой, а касса пробьёт другую.
+    Заказ оставлен редактируемым НАМЕРЕННО: с isEditableByDevice=False касса
+    на боевой точке открывала заказ только на просмотр — кассир не мог ни
+    оплатить, ни отменить его («ни туда ни сюда», 2026-08-07). Подмена суммы
+    кассиром не страшна: перед записью продажи сервер сверяет сумму заказа
+    с серверной и при расхождении продажу не записывает (409 на планшете).
     """
     positions = [
         {
@@ -51,7 +53,6 @@ def build_order_body(
             "tax": settings.aqsi_vat_rate_id,
             "paymentMethodType": PAYMENT_METHOD_FULL,
             "paymentSubjectType": PAYMENT_SUBJECT_GOODS,
-            "editable": False,
         }
         for item in items
     ]
@@ -60,7 +61,6 @@ def build_order_body(
         "number": number,
         "dateTime": datetime.now(timezone.utc).isoformat(),
         "device": str(_device_id(creds)),
-        "isEditableByDevice": False,
         "content": {"type": 1, "positions": positions},  # 1 = приход
     }
 

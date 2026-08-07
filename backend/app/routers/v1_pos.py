@@ -840,7 +840,9 @@ async def create_aqsi_order(
 
     order_id = str(uuid.uuid4())
     # Короткий номер, по которому кассир найдёт заказ на экране кассы.
-    number = datetime.utcnow().strftime("%H%M%S")
+    # Московское время: номер из UTC (минус 3 часа) сбивает кассира с толку.
+    from datetime import timedelta
+    number = (datetime.utcnow() + timedelta(hours=3)).strftime("%H%M%S")
     aqsi_body = aqsi_orders.build_order_body(
         order_id=order_id, number=number, items=positions, creds=creds
     )
