@@ -50,6 +50,12 @@ export default function PosPaymentModal({ storeId, cart, total, onClose, onSold 
         }),
       });
       const json = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        // Сессия кассы истекла — увести на вход, иначе кассир будет жать
+        // «Провести продажу» по кругу.
+        window.location.href = '/admin/login';
+        return;
+      }
       if (!res.ok) {
         throw new Error(typeof json.detail === 'string' ? json.detail : 'Не удалось провести продажу');
       }

@@ -181,6 +181,10 @@ export default function PosTerminal({ stores }: Props) {
     try {
       const res = await fetch(`/admin/api/pos/fiscal-receipts/${fiscalFailed.id}/retry`, { method: 'POST' });
       const json = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
       if (!res.ok) throw new Error(typeof json.detail === 'string' ? json.detail : 'Не удалось повторить чек');
       const status = json.data?.attributes?.status;
       if (status === 'pending') {

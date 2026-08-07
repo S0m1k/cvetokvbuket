@@ -58,6 +58,20 @@ async function tryRefresh(
 }
 
 function redirectToLogin(request: NextRequest): NextResponse {
+  // Запросы данных (/admin/api/*) редиректить нельзя: браузер повторит POST
+  // на страницу логина, получит 405 с HTML, и касса покажет «Не удалось
+  // провести продажу» вместо «сессия истекла». Отвечаем честной 401 —
+  // клиентский код показывает detail пользователю как есть.
+  if (request.nextUrl.pathname.startsWith('/admin/api/')) {
+    const response = NextResponse.json(
+      { detail: 'Сессия истекла — войдите в систему заново' },
+      { status: 401 }
+    );
+    response.cookies.delete(ADMIN_ACCESS_COOKIE);
+    response.cookies.delete(ADMIN_REFRESH_COOKIE);
+    return response;
+  }
+
   const url = request.nextUrl.clone();
   url.pathname = LOGIN_PATH;
   url.search = '';
