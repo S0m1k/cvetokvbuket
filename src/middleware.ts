@@ -62,14 +62,16 @@ function redirectToLogin(request: NextRequest): NextResponse {
   // на страницу логина, получит 405 с HTML, и касса покажет «Не удалось
   // провести продажу» вместо «сессия истекла». Отвечаем честной 401 —
   // клиентский код показывает detail пользователю как есть.
+  // Куки здесь НЕ трогаем. Refresh-токен одноразовый: при протухшем access
+  // параллельные запросы гонятся за одной ротацией — победитель ставит новые
+  // куки, а ответы проигравших приходят позже. Если проигравший сотрёт куки,
+  // он уничтожит СВЕЖУЮ сессию победителя — планшет попадал в петлю
+  // «перезашёл → тут же снова разлогинен». Стирание кук — только в /admin/logout.
   if (request.nextUrl.pathname.startsWith('/admin/api/')) {
-    const response = NextResponse.json(
+    return NextResponse.json(
       { detail: 'Сессия истекла — войдите в систему заново' },
       { status: 401 }
     );
-    response.cookies.delete(ADMIN_ACCESS_COOKIE);
-    response.cookies.delete(ADMIN_REFRESH_COOKIE);
-    return response;
   }
 
   const url = request.nextUrl.clone();
@@ -87,10 +89,7 @@ function redirectToLogin(request: NextRequest): NextResponse {
     url.port = '';
     url.host = host;
   }
-  const response = NextResponse.redirect(url);
-  response.cookies.delete(ADMIN_ACCESS_COOKIE);
-  response.cookies.delete(ADMIN_REFRESH_COOKIE);
-  return response;
+  return NextResponse.redirect(url);
 }
 
 export const config = {
