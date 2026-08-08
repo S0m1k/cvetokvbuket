@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SimpleDictEntry } from '@/types';
 import PosPaymentModal, { FiscalStatus } from './PosPaymentModal';
 import PosOrdersTab from './PosOrdersTab';
@@ -89,6 +89,45 @@ export default function PosTerminal({ stores }: Props) {
   // Упавший фискальный чек последней продажи — баннер с кнопкой повтора.
   const [fiscalFailed, setFiscalFailed] = useState<FiscalStatus | null>(null);
   const [fiscalBusy, setFiscalBusy] = useState(false);
+  // Версия билда, с которой загружена страница. Вкладка на планшете живёт
+  // днями; после деплоя её Server Actions и чанки сервер уже не знает — любое
+  // действие «молча» ломается («не могу открыть смену», в логах бэка пусто).
+  const pageBuildIdRef = useRef<string | null>(null);
+  const busyRef = useRef(false);
+  busyRef.current = payOpen || cart.length > 0;
+
+  useEffect(() => {
+    let cancelled = false;
+    const check = async () => {
+      try {
+        const res = await fetch('/admin/api/build-id', { cache: 'no-store' });
+        const json = await res.json();
+        const id = typeof json.buildId === 'string' ? json.buildId : null;
+        if (cancelled || !id) return;
+        if (pageBuildIdRef.current === null) {
+          pageBuildIdRef.current = id;
+          return;
+        }
+        if (id !== pageBuildIdRef.current) {
+          // Не дёргаем кассира посреди оплаты или с набранной корзиной —
+          // подхватим обновление, когда касса свободна.
+          if (busyRef.current) {
+            setNotice('Вышло обновление кассы — страница обновится после продажи.');
+          } else {
+            window.location.reload();
+          }
+        }
+      } catch {
+        // сеть моргнула — проверим в следующий раз
+      }
+    };
+    check();
+    const timer = setInterval(check, 60_000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
 
   const loadContext = useCallback(async () => {
     if (!storeId) return;
