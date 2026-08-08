@@ -57,3 +57,48 @@ async def test_sessions_endpoint_stays_public(client, worker_token):
         json={"data": {"attributes": {"username": "admin", "password": "secret123"}}},
     )
     assert resp.status_code == 200
+
+
+async def test_login_is_case_and_space_insensitive(client):
+    """Логин вводят на планшете: клавиатура ставит заглавную первую букву и
+    может приклеить пробел — вход не должен от этого падать (боевой случай:
+    флорист с кириллическим логином «Ира» не мог войти вовсе)."""
+    from app.services.auth import hash_password
+    from app.staff_models import Worker
+    from tests.conftest import TestingSessionLocal
+
+    async with TestingSessionLocal() as db:
+        db.add(
+            Worker(
+                name="Красникова Ирина",
+                login="ира",
+                password_hash=hash_password("secret123"),
+                status="active",
+            )
+        )
+        await db.commit()
+
+    for typed in ("ира", "Ира", "ИРА", " Ира ", "Ира\n"):
+        resp = await client.post(
+            "/api/v1/sessions",
+            json={
+                "data": {
+                    "type": "sessions",
+                    "attributes": {"username": typed, "password": "secret123"},
+                }
+            },
+        )
+        assert resp.status_code == 200, f"логин {typed!r}: {resp.text}"
+        assert resp.json()["data"]["attributes"]["accessToken"]
+
+    # Пароль по-прежнему проверяется точно.
+    resp = await client.post(
+        "/api/v1/sessions",
+        json={
+            "data": {
+                "type": "sessions",
+                "attributes": {"username": "Ира", "password": "SECRET123"},
+            }
+        },
+    )
+    assert resp.status_code == 401

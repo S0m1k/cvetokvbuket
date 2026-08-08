@@ -47,6 +47,10 @@ export default function LoginForm() {
           name="username"
           type="text"
           autoComplete="username"
+          // Планшет иначе ставит заглавную первую букву и «исправляет» логин.
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           autoFocus
           value={username}
           onChange={(e) => setUsername(e.target.value)}

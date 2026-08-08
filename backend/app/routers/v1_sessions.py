@@ -46,6 +46,28 @@ async def _issue_session(worker_id: str) -> dict:
     return document(resource("sessions", uuid.uuid4().hex, attrs, rels))
 
 
+async def _find_worker_by_login(db: AsyncSession, username: str) -> Worker | None:
+    """Найти работника по логину без учёта регистра и лишних пробелов.
+
+    Логин вводят на планшете, где клавиатура сама ставит заглавную первую
+    букву, — из-за этого флорист с логином «Ира» не мог войти вовсе.
+    Сравнение в Python, а не через LOWER() в SQL: SQLite сворачивает только
+    ASCII и кириллический логин бы не нашёл.
+    """
+    username = username.strip()
+    worker = (
+        await db.execute(select(Worker).where(Worker.login == username))
+    ).scalar_one_or_none()
+    if worker is not None:
+        return worker
+
+    target = username.casefold()
+    workers = (await db.execute(select(Worker))).scalars().all()
+    matches = [w for w in workers if (w.login or "").strip().casefold() == target]
+    # Двусмысленность (логины отличаются только регистром) — не угадываем.
+    return matches[0] if len(matches) == 1 else None
+
+
 @router.post("/sessions")
 async def create_session(request: Request, db: AsyncSession = Depends(get_db)):
     body = await request.json()
@@ -60,14 +82,12 @@ async def create_session(request: Request, db: AsyncSession = Depends(get_db)):
         return await _issue_session(worker_id)
 
     # Login flow: verify username + password.
-    username = attrs.get("username")
+    username = (attrs.get("username") or "").strip()
     password = attrs.get("password")
     if not username or not password:
         raise HTTPException(status_code=422, detail="username and password required")
 
-    worker = (
-        await db.execute(select(Worker).where(Worker.login == username))
-    ).scalar_one_or_none()
+    worker = await _find_worker_by_login(db, username)
     if (
         worker is None
         or worker.status != "active"
