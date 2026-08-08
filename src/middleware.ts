@@ -12,7 +12,9 @@ import {
 const LOGIN_PATH = '/admin/login';
 // Reachable without a valid session: the login page and the logout handler
 // (logout must be able to clear cookies even if the session already expired).
-const PUBLIC_ADMIN_PATHS = new Set([LOGIN_PATH, '/admin/logout']);
+// build-id тоже публичный: планшет сверяет версию билда даже с истёкшей
+// сессией — иначе протухшая вкладка не смогла бы понять, что пора обновиться.
+const PUBLIC_ADMIN_PATHS = new Set([LOGIN_PATH, '/admin/logout', '/admin/api/build-id']);
 
 export async function middleware(request: NextRequest) {
   if (PUBLIC_ADMIN_PATHS.has(request.nextUrl.pathname)) {
