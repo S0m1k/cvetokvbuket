@@ -244,16 +244,19 @@ export default function AdminSidebar() {
             <span className="material-symbols-outlined admin-nav-link__icon">workspace_premium</span>
             {expanded && <span className="admin-nav-link__label">Управление подпиской</span>}
           </span>
-          {/* Logout is a GET route handler; use a plain anchor (not <Link>) so it
-              is never prefetched — a prefetch would silently log the user out. */}
-          <a
-            href="/admin/logout"
-            className={`admin-nav-link admin-nav-link--logout ${expanded ? 'admin-nav-link--expanded' : ''}`}
-            title={expanded ? undefined : 'Выйти из системы'}
-          >
-            <span className="material-symbols-outlined admin-nav-link__icon">logout</span>
-            {expanded && <span className="admin-nav-link__label">Выйти из системы</span>}
-          </a>
+          {/* Выход — форма-POST: любой предзагруженный/случайный GET на
+              /admin/logout не должен разлогинивать (инцидент 2026-08-08). */}
+          <form action="/admin/logout" method="post">
+            <button
+              type="submit"
+              className={`admin-nav-link admin-nav-link--logout ${expanded ? 'admin-nav-link--expanded' : ''}`}
+              title={expanded ? undefined : 'Выйти из системы'}
+              style={{ width: '100%', background: 'none', border: 'none', font: 'inherit', cursor: 'pointer' }}
+            >
+              <span className="material-symbols-outlined admin-nav-link__icon">logout</span>
+              {expanded && <span className="admin-nav-link__label">Выйти из системы</span>}
+            </button>
+          </form>
         </div>
       </nav>
     </>

@@ -47,9 +47,13 @@ export default function PosMoreTab({ stores, storeId, onStoreChange, context, on
       <Link href="/admin/orders" className="pos__more-item pos__more-item--link">
         В админку →
       </Link>
-      <Link href="/admin/logout" className="pos__more-item pos__more-item--link">
-        Выйти из системы
-      </Link>
+      {/* Выход — форма-POST, а не ссылка: <Link> на /admin/logout Next
+          предзагружал, и касса молча теряла сессию при заходе на «Ещё». */}
+      <form action="/admin/logout" method="post">
+        <button type="submit" className="pos__more-item pos__more-item--link" style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', font: 'inherit', cursor: 'pointer' }}>
+          Выйти из системы
+        </button>
+      </form>
     </div>
   );
 }
