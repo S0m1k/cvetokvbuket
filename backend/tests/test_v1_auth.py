@@ -102,3 +102,89 @@ async def test_login_is_case_and_space_insensitive(client):
         },
     )
     assert resp.status_code == 401
+
+
+async def test_parallel_refresh_does_not_kill_session(client):
+    """Планшет-касса шлёт несколько запросов сразу: когда access протухает,
+    все они продлевают сессию одним refresh-токеном. Раньше побеждал первый,
+    остальные получали 401 и кассира выкидывало на вход посреди работы."""
+    import asyncio
+
+    from app.services.auth import hash_password
+    from app.staff_models import Worker
+    from tests.conftest import TestingSessionLocal
+
+    async with TestingSessionLocal() as db:
+        db.add(
+            Worker(
+                name="Кассир",
+                login="pos",
+                password_hash=hash_password("secret123"),
+                status="active",
+            )
+        )
+        await db.commit()
+
+    login = await client.post(
+        "/api/v1/sessions",
+        json={
+            "data": {
+                "type": "sessions",
+                "attributes": {"username": "pos", "password": "secret123"},
+            }
+        },
+    )
+    refresh = login.json()["data"]["attributes"]["refreshToken"]
+
+    async def rotate():
+        return await client.post(
+            "/api/v1/sessions",
+            json={"data": {"type": "sessions", "attributes": {"refreshToken": refresh}}},
+        )
+
+    results = await asyncio.gather(*(rotate() for _ in range(5)))
+    assert [r.status_code for r in results] == [200] * 5, [r.text for r in results]
+    # Каждому выдан рабочий access-токен.
+    assert all(r.json()["data"]["attributes"]["accessToken"] for r in results)
+
+
+async def test_logout_closes_grace_window(client):
+    """Явный выход отзывает сессию сразу, не дожидаясь окна отсрочки."""
+    from app.services.auth import hash_password
+    from app.staff_models import Worker
+    from tests.conftest import TestingSessionLocal
+
+    async with TestingSessionLocal() as db:
+        db.add(
+            Worker(
+                name="Кассир",
+                login="pos2",
+                password_hash=hash_password("secret123"),
+                status="active",
+            )
+        )
+        await db.commit()
+
+    login = await client.post(
+        "/api/v1/sessions",
+        json={
+            "data": {
+                "type": "sessions",
+                "attributes": {"username": "pos2", "password": "secret123"},
+            }
+        },
+    )
+    refresh = login.json()["data"]["attributes"]["refreshToken"]
+
+    resp = await client.request(
+        "DELETE",
+        "/api/v1/sessions",
+        json={"data": {"type": "sessions", "attributes": {"refreshToken": refresh}}},
+    )
+    assert resp.status_code == 204
+
+    resp = await client.post(
+        "/api/v1/sessions",
+        json={"data": {"type": "sessions", "attributes": {"refreshToken": refresh}}},
+    )
+    assert resp.status_code == 401
