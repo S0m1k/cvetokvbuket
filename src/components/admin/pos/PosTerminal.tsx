@@ -299,6 +299,7 @@ export default function PosTerminal({ stores }: Props) {
         {tab === 'showcase' && (
           <PosShowcaseTab
             products={products?.bouquets ?? null}
+          catalogItems={products?.items ?? []}
             cart={cart}
             onAdd={addBouquet}
             storeId={storeId}

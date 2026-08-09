@@ -1024,6 +1024,105 @@ async def assemble_bouquet(
     )
 
 
+@router.post("/bouquets/custom", status_code=201)
+async def assemble_custom_bouquet(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    worker: Worker = Depends(get_current_worker),
+):
+    """Свободная сборка: букет из товаров склада, без рецепта — на витрину.
+
+    Тело: {storeId, items: [{inventoryItemId, quantity}], title?, salePrice?}.
+    Сумма состава считается по розничным ценам каталога; salePrice — цена
+    продажи (по умолчанию равна сумме состава, флорист может поднять за
+    работу). Компоненты списываются со склада теми же writeoff-движениями,
+    что и рецептная сборка. Запрошено «Цветком в букет» 2026-08-09: сборные
+    букеты раньше можно было только продать сразу, на витрину — никак.
+    """
+    body = await request.json() or {}
+    store_id = body.get("storeId")
+    if not store_id:
+        raise HTTPException(status_code=400, detail="storeId is required")
+
+    raw_items = body.get("items") or []
+    if not isinstance(raw_items, list) or not raw_items:
+        raise HTTPException(status_code=400, detail="Добавьте хотя бы один цветок")
+
+    # Серверные цены и валидация состава — до каких-либо записей.
+    composition: list[tuple[Item, Decimal, Decimal]] = []  # (item, qty, retail)
+    composition_total = Decimal(0)
+    for raw in raw_items:
+        inventory_item_id = (raw or {}).get("inventoryItemId")
+        if not inventory_item_id:
+            raise HTTPException(status_code=400, detail="Каждая позиция — inventoryItemId")
+        item = (
+            await db.execute(select(Item).where(Item.id == inventory_item_id))
+        ).scalar_one_or_none()
+        if item is None:
+            raise HTTPException(status_code=400, detail="Товар не найден")
+        price = _retail_price(item)
+        if price is None:
+            raise HTTPException(
+                status_code=400, detail=f"У товара «{item.title}» нет розничной цены"
+            )
+        qty = _dec((raw or {}).get("quantity") or 1)
+        if qty <= 0:
+            raise HTTPException(status_code=400, detail="Количество должно быть больше нуля")
+        composition.append((item, qty, price))
+        composition_total += price * qty
+
+    if composition_total <= 0:
+        raise HTTPException(status_code=400, detail="Сумма состава должна быть больше нуля")
+
+    sale_price = composition_total
+    if body.get("salePrice") is not None:
+        sale_price = _money(body.get("salePrice"), "salePrice")
+        if sale_price <= 0:
+            raise HTTPException(status_code=400, detail="Цена продажи должна быть больше нуля")
+
+    title = (body.get("title") or "").strip() or (
+        "Сборный букет " + datetime.utcnow().strftime("%d.%m")
+    )
+
+    bouquet = Bouquet(
+        title=title,
+        status="window",
+        amount=composition_total,
+        sale_amount=sale_price,
+        store_id=store_id,
+        spec_with_variants_id=None,
+    )
+    db.add(bouquet)
+    await db.flush()
+
+    for item, qty, _price in composition:
+        await apply_movement(
+            db,
+            item_id=item.id,
+            store_id=store_id,
+            quantity=-qty,
+            reason="writeoff",
+            worker_id=worker.id,
+            source_kind="bouquet",
+            source_id=bouquet.id,
+        )
+
+    await db.commit()
+    await db.refresh(bouquet)
+    return document(
+        {
+            "id": bouquet.id,
+            "type": "bouquets",
+            "attributes": {
+                "title": bouquet.title,
+                "saleAmount": float(_dec(bouquet.sale_amount)),
+                "compositionTotal": float(composition_total),
+                "status": bouquet.status,
+            },
+        }
+    )
+
+
 # ---------- предоплата заказа из кассы ----------
 
 

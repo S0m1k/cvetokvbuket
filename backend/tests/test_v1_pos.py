@@ -365,3 +365,67 @@ async def test_withdrawal_cannot_exceed_expected_cash(client, worker_token, seed
         headers=_auth(worker_token),
     )
     assert resp.status_code == 400
+
+
+async def test_custom_bouquet_assembly(client, worker_token, seed):
+    """Свободная сборка: букет из товаров склада (без рецепта) встаёт на
+    витрину, состав списывается, цены — серверные (запрос клиента 2026-08-09)."""
+    from sqlalchemy import select
+
+    from app.catalog_models import Bouquet
+    from app.inventory_models import StockMovement
+    from tests.conftest import TestingSessionLocal
+
+    headers = {"Authorization": f"Bearer {worker_token}"}
+
+    resp = await client.post(
+        "/api/v1/pos/bouquets/custom",
+        json={
+            "storeId": seed["store_id"],
+            "title": "Авторский из роз",
+            "items": [{"inventoryItemId": seed["item_id"], "quantity": 5}],
+            "salePrice": 2500,
+        },
+        headers=headers,
+    )
+    assert resp.status_code == 201, resp.text
+    attrs = resp.json()["data"]["attributes"]
+    assert attrs["title"] == "Авторский из роз"
+    assert attrs["status"] == "window"
+    # 5 × 350 (розница) = 1750 состав; продаём за 2500.
+    assert attrs["compositionTotal"] == 1750.0
+    assert attrs["saleAmount"] == 2500.0
+
+    async with TestingSessionLocal() as db:
+        bouquet = (
+            await db.execute(select(Bouquet).where(Bouquet.title == "Авторский из роз"))
+        ).scalar_one()
+        assert bouquet.spec_with_variants_id is None
+        movements = (
+            await db.execute(
+                select(StockMovement).where(StockMovement.source_id == bouquet.id)
+            )
+        ).scalars().all()
+        assert len(movements) == 1
+        assert float(movements[0].quantity) == -5.0
+
+    # Без salePrice цена продажи = сумме состава.
+    resp = await client.post(
+        "/api/v1/pos/bouquets/custom",
+        json={
+            "storeId": seed["store_id"],
+            "items": [{"inventoryItemId": seed["item_id"], "quantity": 2}],
+        },
+        headers=headers,
+    )
+    assert resp.status_code == 201, resp.text
+    attrs = resp.json()["data"]["attributes"]
+    assert attrs["saleAmount"] == attrs["compositionTotal"] == 700.0
+
+    # Пустой состав — 400.
+    resp = await client.post(
+        "/api/v1/pos/bouquets/custom",
+        json={"storeId": seed["store_id"], "items": []},
+        headers=headers,
+    )
+    assert resp.status_code == 400

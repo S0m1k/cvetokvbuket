@@ -24,6 +24,8 @@ function shelfLifeBadge(createdAt: string | null | undefined): { text: string; e
 
 interface Props {
   products: PosProduct[] | null;
+  // Каталог товаров точки — для свободной сборки букета.
+  catalogItems: PosProduct[];
   cart: CartLine[];
   onAdd: (p: PosProduct) => void;
   storeId: string;
@@ -33,7 +35,7 @@ interface Props {
 // «Витрина» — собранные букеты точки: карточка с бейджем срока жизни, ценой
 // и кнопкой в корзину (букет штучный — добавляется один раз). Кнопка
 // «Собрать букет» ставит на витрину новый букет по рецепту.
-export default function PosShowcaseTab({ products, cart, onAdd, storeId, onAssembled }: Props) {
+export default function PosShowcaseTab({ products, catalogItems, cart, onAdd, storeId, onAssembled }: Props) {
   const [query, setQuery] = useState('');
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -101,6 +103,7 @@ export default function PosShowcaseTab({ products, cart, onAdd, storeId, onAssem
       {pickerOpen && (
         <PosRecipePicker
           storeId={storeId}
+          items={catalogItems}
           onClose={() => setPickerOpen(false)}
           onAssembled={(title) => {
             setPickerOpen(false);
